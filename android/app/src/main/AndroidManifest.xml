@@ -4,7 +4,7 @@
     "android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.CAMERA"/>
     <application
-        android:label="nexevent"
+        android:label="Nexus"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
