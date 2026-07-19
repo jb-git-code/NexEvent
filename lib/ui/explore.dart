@@ -33,10 +33,7 @@ class _ExplorePageState extends State<ExplorePage> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-
-          mainAxisSize: MainAxisSize.min,
+        title: Row(
           children: [
             Text(
               'Explore',
@@ -48,10 +45,27 @@ class _ExplorePageState extends State<ExplorePage> {
                 color: Colors.black,
               ),
             ),
-            const SizedBox(height: 8),
-            Text(
-              'Discover Your Campus',
-              style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+            Spacer(),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(24),
+              child: Image.asset(
+                'assets/images/app_logo2.png',
+                width: 40,
+                height: 40,
+                errorBuilder: (context, error, stackTrace) => Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFECECEC),
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                  child: const Icon(
+                    Icons.school,
+                    color: Color(0xFF1F3A5F),
+                    size: 40,
+                  ),
+                ),
+              ),
             ),
           ],
         ),

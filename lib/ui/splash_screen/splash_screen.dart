@@ -31,8 +31,9 @@ class _SplashScreenState extends State<SplashScreen>
   late final Animation<double> _fade;
 
   static const _logoAssetPath =
-      'assets/images/app_logo.png'; // TODO: swap in real path
-  static const _appName = 'NexEvent'; // TODO: confirm this is the right name
+      'assets/images/app_logo2.png'; // TODO: swap in real path
+  static const _appName =
+      'Campus IIITBH'; // TODO: confirm this is the right name
 
   @override
   void initState() {
@@ -76,8 +77,8 @@ class _SplashScreenState extends State<SplashScreen>
                 borderRadius: BorderRadius.circular(24),
                 child: Image.asset(
                   _logoAssetPath,
-                  width: 96,
-                  height: 96,
+                  width: 200,
+                  height: 150,
                   errorBuilder: (context, error, stackTrace) => Container(
                     width: 96,
                     height: 96,
@@ -93,12 +94,11 @@ class _SplashScreenState extends State<SplashScreen>
                   ),
                 ),
               ),
-              const SizedBox(height: 20),
               const Text(
                 _appName,
                 style: TextStyle(
                   color: Color(0xFF1F3A5F),
-                  fontSize: 26,
+                  fontSize: 32,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.5,
                 ),

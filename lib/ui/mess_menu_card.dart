@@ -282,33 +282,13 @@ class _MenuCard extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             color: const Color(0xFF3D5AFE),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  meal != null && meal!.time.isNotEmpty ? meal!.time : '—',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                // TODO: replace with whatever this icon actually links
-                // to (live announcement? mess helpline?) — placeholder.
-                Container(
-                  width: 34,
-                  height: 34,
-                  decoration: const BoxDecoration(
-                    color: Colors.black,
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(
-                    Icons.podcasts,
-                    color: Colors.white,
-                    size: 18,
-                  ),
-                ),
-              ],
+            child: Text(
+              meal != null && meal!.time.isNotEmpty ? meal!.time : '—',
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],

@@ -1,7 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:nexevent/ui/app_colors.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:nexevent/ui/blogs/create_blogs.dart';
 import 'package:nexevent/ui/clubs/channel_detail_page.dart';
 
 /// ---------------------------------------------------------------------
@@ -259,11 +260,42 @@ class _CommunityPageState extends State<CommunityPage> {
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F5),
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF5F5F5),
-        elevation: 0,
-        title: const Text(
-          'Community',
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.w700),
+        backgroundColor: Colors.white,
+        title: Row(
+          children: [
+            Text(
+              'Explore',
+              style: GoogleFonts.storyScript(
+                fontSize: 24,
+
+                fontWeight: FontWeight.bold,
+
+                color: Colors.black,
+              ),
+            ),
+            Spacer(),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(24),
+              child: Image.asset(
+                'assets/images/app_logo2.png',
+                width: 40,
+                height: 40,
+                errorBuilder: (context, error, stackTrace) => Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFECECEC),
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                  child: const Icon(
+                    Icons.school,
+                    color: Color(0xFF1F3A5F),
+                    size: 40,
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
       body: uid == null
@@ -388,6 +420,8 @@ class _CommunityBody extends StatelessWidget {
         return ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
           children: [
+            _SearchBar(controller: searchController, onChanged: onQueryChanged),
+            const SizedBox(height: 12),
             _StatsStrip(
               joinedCount: joinedChannels.length,
               activeTodayCount: todaysCount,
@@ -408,7 +442,28 @@ class _CommunityBody extends StatelessWidget {
             ],
 
             const SizedBox(height: 24),
-            const _SectionHeading(text: 'Blogs'),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const _SectionHeading(text: 'Blogs'),
+                TextButton.icon(
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const CreateBlogPage()),
+                    );
+                  },
+                  icon: const Icon(
+                    Icons.edit_outlined,
+                    size: 18,
+                    color: Color(0xFF3D5AFE),
+                  ),
+                  label: const Text(
+                    'Write Your Blog',
+                    style: TextStyle(color: Color(0xFF3D5AFE)),
+                  ),
+                ),
+              ],
+            ),
             const SizedBox(height: 10),
             const _BlogSection(),
           ],
@@ -494,7 +549,7 @@ class _StatsStrip extends StatelessWidget {
             fontWeight: FontWeight.w500,
           ),
         ),
-        Spacer(),
+        Text('  •  ', style: TextStyle(color: Colors.grey.shade400)),
         Icon(Icons.bolt, size: 16, color: Colors.grey.shade600),
         const SizedBox(width: 4),
         Text(
@@ -506,6 +561,43 @@ class _StatsStrip extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _CategoryChips extends StatelessWidget {
+  final String selected;
+  final ValueChanged<String> onSelected;
+  const _CategoryChips({required this.selected, required this.onSelected});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 36,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        itemCount: categoryFilters.length,
+        separatorBuilder: (_, __) => const SizedBox(width: 8),
+        itemBuilder: (context, i) {
+          final category = categoryFilters[i];
+          final isSelected = category == selected;
+          return ChoiceChip(
+            label: Text(category),
+            selected: isSelected,
+            onSelected: (_) => onSelected(category),
+            selectedColor: const Color(0xFF1F3A5F),
+            labelStyle: TextStyle(
+              color: isSelected ? Colors.white : Colors.black87,
+              fontWeight: FontWeight.w500,
+            ),
+            backgroundColor: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+              side: BorderSide(color: Colors.grey.shade300),
+            ),
+          );
+        },
+      ),
     );
   }
 }
@@ -551,7 +643,7 @@ class _ClubMiniCard extends StatelessWidget {
         width: 130,
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: AppColors.mapTrack,
+          color: Colors.white,
           borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
@@ -591,14 +683,14 @@ class _ClubMiniCard extends StatelessWidget {
             const Spacer(),
             Row(
               children: [
-                Icon(Icons.people_alt, size: 13, color: Colors.black),
+                Icon(Icons.people_alt, size: 13, color: Colors.blue.shade700),
                 const SizedBox(width: 3),
                 Text(
                   '${channel.memberCount}',
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
-                    color: Colors.black,
+                    color: Colors.blue.shade700,
                   ),
                 ),
               ],
@@ -627,74 +719,243 @@ class _SectionHeading extends StatelessWidget {
   }
 }
 
+class _ChannelListCard extends StatelessWidget {
+  final List<ChannelModel> channels;
+  final Map<String, AnnouncementModel> latestByChannel;
+
+  const _ChannelListCard({
+    required this.channels,
+    required this.latestByChannel,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (channels.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        child: Text(
+          'No channels found',
+          style: TextStyle(color: Colors.grey.shade600),
+        ),
+      );
+    }
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        color: const Color(0xFFECECEC),
+        child: Column(
+          children: [
+            for (int i = 0; i < channels.length; i++) ...[
+              _ChannelTile(
+                channel: channels[i],
+                latestAnnouncement: latestByChannel[channels[i].channelId],
+              ),
+              if (i != channels.length - 1)
+                const Divider(height: 1, color: Color(0xFFDDDDDD)),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ChannelTile extends StatelessWidget {
+  final ChannelModel channel;
+  final AnnouncementModel? latestAnnouncement;
+
+  const _ChannelTile({required this.channel, this.latestAnnouncement});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: () {
+        Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => ChannelDetailPage(channel: channel),
+          ),
+        );
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        child: Row(
+          children: [
+            CircleAvatar(
+              radius: 22,
+              backgroundColor: Colors.white,
+              child: Icon(
+                iconFor(channel.icon),
+                color: const Color(0xFF1F3A5F),
+              ),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                        channel.name,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      if (channel.isMandatory) ...[
+                        const SizedBox(width: 6),
+                        const Icon(
+                          Icons.verified,
+                          size: 14,
+                          color: Color(0xFF1F3A5F),
+                        ),
+                      ],
+                    ],
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    latestAnnouncement != null
+                        ? '${latestAnnouncement!.title}: ${latestAnnouncement!.content}'
+                        : channel.description,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Icon(Icons.chevron_right, color: Colors.grey.shade500),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _CreateCommunityCta extends StatelessWidget {
+  final VoidCallback onTap;
+  const _CreateCommunityCta({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(14),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: const Color(0xFF1F3A5F),
+            style: BorderStyle.solid,
+          ),
+        ),
+        child: const Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.add_circle_outline, color: Color(0xFF1F3A5F)),
+            SizedBox(width: 8),
+            Text(
+              'Create a Community',
+              style: TextStyle(
+                color: Color(0xFF1F3A5F),
+                fontWeight: FontWeight.w600,
+                fontSize: 15,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 /// ---------------------------------------------------------------------
-/// BLOGS SECTION — DUMMY DATA for now.
+/// BLOGS SECTION — now backed by real Firestore data.
 ///
-/// Intended Firestore schema once you're ready to wire it up:
+/// Schema (matches what CreateBlogPage writes):
 ///   blogs/{autoId}
 ///   ├── title: string
-///   ├── excerpt: string          (short 1-2 line summary)
-///   ├── content: string          (full body, if read-in-app)
+///   ├── description: string
 ///   ├── imageUrl: string?
 ///   ├── author: string
+///   ├── authorId: string
 ///   └── createdAt: timestamp
-///
-/// Swap `_dummyBlogs` below for a StreamBuilder on `blogs`, ordered by
-/// createdAt desc, and reuse `_BlogCard` as-is — it already takes a
-/// `BlogPost` object, nothing else needs to change.
 /// ---------------------------------------------------------------------
 
 class BlogPost {
+  final String id;
   final String title;
-  final String excerpt;
+  final String description;
   final String author;
   final String? imageUrl;
   final DateTime? createdAt;
 
   const BlogPost({
+    required this.id,
     required this.title,
-    required this.excerpt,
+    required this.description,
     required this.author,
     this.imageUrl,
     this.createdAt,
   });
-}
 
-final List<BlogPost> _dummyBlogs = [
-  BlogPost(
-    title: 'How Symphony Prepped for Mood Indigo',
-    excerpt:
-        'Behind the scenes with the Music Club\'s biggest set of the year.',
-    author: 'Symphony',
-    createdAt: DateTime.now().subtract(const Duration(days: 1)),
-  ),
-  BlogPost(
-    title: '5 Tips to Nail Your First Hackathon',
-    excerpt: 'Coding Club shares what actually matters in the first 6 hours.',
-    author: 'Coding Club',
-    createdAt: DateTime.now().subtract(const Duration(days: 3)),
-  ),
-  BlogPost(
-    title: 'Through the Lens: Campus in Monsoon',
-    excerpt: 'Pixels\' favourite shots from this year\'s rains.',
-    author: 'Pixels',
-    createdAt: DateTime.now().subtract(const Duration(days: 6)),
-  ),
-];
+  factory BlogPost.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
+    final data = doc.data() ?? {};
+    return BlogPost(
+      id: doc.id,
+      title: data['title'] as String? ?? '',
+      description: data['description'] as String? ?? '',
+      author: data['author'] as String? ?? 'Unknown',
+      imageUrl: data['imageUrl'] as String?,
+      createdAt: (data['createdAt'] as Timestamp?)?.toDate(),
+    );
+  }
+}
 
 class _BlogSection extends StatelessWidget {
   const _BlogSection();
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 190,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        itemCount: _dummyBlogs.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 12),
-        itemBuilder: (context, i) => _BlogCard(post: _dummyBlogs[i]),
-      ),
+    return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+      stream: FirebaseFirestore.instance
+          .collection('blogs')
+          .orderBy('createdAt', descending: true)
+          .limit(20)
+          .snapshots(),
+      builder: (context, snap) {
+        if (!snap.hasData) {
+          return const SizedBox(
+            height: 190,
+            child: Center(child: CircularProgressIndicator()),
+          );
+        }
+        final posts = snap.data!.docs.map(BlogPost.fromDoc).toList();
+        if (posts.isEmpty) {
+          return SizedBox(
+            height: 80,
+            child: Center(
+              child: Text(
+                'No blogs yet — be the first to write one!',
+                style: TextStyle(color: Colors.grey.shade600),
+              ),
+            ),
+          );
+        }
+        return SizedBox(
+          height: 190,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: posts.length,
+            separatorBuilder: (_, __) => const SizedBox(width: 12),
+            itemBuilder: (context, i) => _BlogCard(post: posts[i]),
+          ),
+        );
+      },
     );
   }
 }

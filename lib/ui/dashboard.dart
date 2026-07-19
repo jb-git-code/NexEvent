@@ -35,20 +35,17 @@ class _NexEventDashboardPolyState extends ConsumerState<NexEventDashboardPoly> {
   Widget build(BuildContext context) {
     final cu = ref.watch(currentUserProvider);
     return Scaffold(
+      appBar: AppBar(backgroundColor: _bg, title: _topBar(ref)),
       backgroundColor: _bg,
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
           children: [
-            _topBar(ref),
-            const SizedBox(height: 28),
-
             MessMenuCard(),
             const SizedBox(height: 14),
             _divider(),
             const SizedBox(height: 24),
             _passBanner(),
-            // WaveRingsPassCard(),
             const SizedBox(height: 28),
             _divider(),
             const SizedBox(height: 24),
@@ -113,11 +110,27 @@ class _NexEventDashboardPolyState extends ConsumerState<NexEventDashboardPoly> {
           ),
         ),
         const Spacer(),
-
-        // yaha app logo aayega
-        const Spacer(),
-
-        // yaha app logo aayega
+        ClipRRect(
+          borderRadius: BorderRadius.circular(24),
+          child: Image.asset(
+            'assets/images/app_logo2.png',
+            width: 40,
+            height: 40,
+            errorBuilder: (context, error, stackTrace) => Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: const Color(0xFFECECEC),
+                borderRadius: BorderRadius.circular(24),
+              ),
+              child: const Icon(
+                Icons.school,
+                color: Color(0xFF1F3A5F),
+                size: 40,
+              ),
+            ),
+          ),
+        ),
       ],
     );
   }

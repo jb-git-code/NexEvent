@@ -36,11 +36,62 @@ class _EventsPageState extends ConsumerState<EventsPage> {
 
     return Scaffold(
       backgroundColor: _bg,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        title: Row(
+          children: [
+            Row(
+              children: [
+                Text(
+                  'College ',
+                  style: GoogleFonts.storyScript(
+                    fontSize: 24,
+
+                    fontWeight: FontWeight.bold,
+
+                    color: Colors.black,
+                  ),
+                ),
+                Text(
+                  'Feed',
+                  style: GoogleFonts.storyScript(
+                    fontSize: 24,
+
+                    fontWeight: FontWeight.bold,
+
+                    color: AppColors.primary,
+                  ),
+                ),
+              ],
+            ),
+            Spacer(),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(24),
+              child: Image.asset(
+                'assets/images/app_logo2.png',
+                width: 40,
+                height: 40,
+                errorBuilder: (context, error, stackTrace) => Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFECECEC),
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                  child: const Icon(
+                    Icons.school,
+                    color: Color(0xFF1F3A5F),
+                    size: 40,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
       body: SafeArea(
         child: Column(
           children: [
-            _titleBar(),
-            const SizedBox(height: 14),
             _searchBar(),
             const SizedBox(height: 16),
             Expanded(
@@ -99,24 +150,50 @@ class _EventsPageState extends ConsumerState<EventsPage> {
       child: Center(
         child: Row(
           children: [
-            Text(
-              'College ',
-              style: GoogleFonts.storyScript(
-                fontSize: 24,
+            Row(
+              children: [
+                Text(
+                  'College ',
+                  style: GoogleFonts.storyScript(
+                    fontSize: 24,
 
-                fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.bold,
 
-                color: Colors.black,
-              ),
+                    color: Colors.black,
+                  ),
+                ),
+                Text(
+                  'Feed',
+                  style: GoogleFonts.storyScript(
+                    fontSize: 24,
+
+                    fontWeight: FontWeight.bold,
+
+                    color: Colors.black,
+                  ),
+                ),
+              ],
             ),
-            Text(
-              'Feed',
-              style: GoogleFonts.storyScript(
-                fontSize: 24,
-
-                fontWeight: FontWeight.bold,
-
-                color: Colors.black,
+            Spacer(),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(24),
+              child: Image.asset(
+                'assets/images/app_logo2.png',
+                width: 40,
+                height: 40,
+                errorBuilder: (context, error, stackTrace) => Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFECECEC),
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                  child: const Icon(
+                    Icons.school,
+                    color: Color(0xFF1F3A5F),
+                    size: 40,
+                  ),
+                ),
               ),
             ),
           ],

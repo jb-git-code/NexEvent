@@ -326,7 +326,7 @@ class _TicketFuture extends ConsumerWidget {
                     borderRadius: BorderRadius.circular(20),
                     boxShadow: [
                       BoxShadow(
-                        color: AppColors.text.withOpacity(0.06),
+                        color: AppColors.text.withOpacity(0.1),
                         blurRadius: 18,
                         offset: const Offset(0, 8),
                       ),
