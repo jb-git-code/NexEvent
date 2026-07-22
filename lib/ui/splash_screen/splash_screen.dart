@@ -1,23 +1,6 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexevent/screens/auth/auth_gate.dart';
-import 'package:nexevent/screens/auth/login_screen.dart';
 
-// TODO: point these at your real screens once you tell me the class
-
-import 'package:nexevent/ui/new_home_page.dart';
-
-/// ---------------------------------------------------------------------
-/// SPLASH SCREEN
-///
-/// Logo + app name fade in, then after a short beat we check auth state:
-///   - signed in  -> HomePage
-///   - not signed in -> LoginPage (adjust to your onboarding flow if
-///     first-time users should see something else first)
-///
-/// TODO: update the asset path below to your real logo.
-/// ---------------------------------------------------------------------
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 

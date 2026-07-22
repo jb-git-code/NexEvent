@@ -80,10 +80,6 @@ class _AllAnnouncementsState extends ConsumerState<AllAnnouncements> {
         .delete();
   }
 
-  // ---------------------------------------------------------------------
-  // BUILD
-  // ---------------------------------------------------------------------
-
   @override
   Widget build(BuildContext context) {
     final user = ref.watch(currentUserProvider);
@@ -168,9 +164,6 @@ class _EmptyState extends StatelessWidget {
   }
 }
 
-/// ---------------------------------------------------------------------
-/// CARD
-/// ---------------------------------------------------------------------
 class _AnnouncementCard extends StatelessWidget {
   final QueryDocumentSnapshot<Map<String, dynamic>> doc;
   final bool isAdmin;
@@ -379,11 +372,6 @@ class _AnnouncementCard extends StatelessWidget {
     return '${date.day}/${date.month}/${date.year}';
   }
 }
-
-/// ---------------------------------------------------------------------
-/// LIKE / COMMENT COUNT — read-only for now (see _likeAnnouncement /
-/// _unlikeAnnouncement in the state class if you want to wire it up).
-/// ---------------------------------------------------------------------
 class _CountBadge extends StatelessWidget {
   final IconData icon;
   final Color color;

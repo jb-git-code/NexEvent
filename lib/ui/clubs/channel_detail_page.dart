@@ -3,18 +3,6 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:nexevent/ui/comm.dart'
     show ChannelModel, AnnouncementModel, iconFor;
-
-/// ---------------------------------------------------------------------
-/// NOTE ON SCHEMA
-/// ---------------------------------------------------------------------
-/// This page assumes you've added `bannerUrl` and `logoUrl` (String,
-/// nullable) to the `channels` doc, as agreed. It skips the "Senti"
-/// counter and the "ICC" affiliation badge from your screenshot, and
-/// skips the Events tab — none of those have a confirmed field/collection
-/// yet. Search "TODO" below for exactly where to wire them in once you
-/// decide the schema.
-/// ---------------------------------------------------------------------
-
 class ChannelDetailPage extends StatefulWidget {
   final ChannelModel channel;
   const ChannelDetailPage({super.key, required this.channel});

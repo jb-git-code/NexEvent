@@ -2,7 +2,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:nexevent/screens/community/create_post.dart';
 import 'package:nexevent/screens/creative/creative_post.dart';
 import 'package:nexevent/ui/app_colors.dart';
 import 'package:nexevent/ui/app_theme.dart';

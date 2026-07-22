@@ -15,13 +15,6 @@ import 'package:nexevent/ui/app_colors.dart';
 class _Text {
   _Text._();
 
-  static const h2 = TextStyle(
-    fontSize: 22,
-    fontWeight: FontWeight.w700,
-    color: AppColors.text,
-    height: 1.2,
-  );
-
   static const h3 = TextStyle(
     fontSize: 15.5,
     fontWeight: FontWeight.w600,
@@ -34,12 +27,6 @@ class _Text {
     fontWeight: FontWeight.w400,
     color: AppColors.muted,
     height: 1.35,
-  );
-
-  static const bodyMedium = TextStyle(
-    fontSize: 14,
-    fontWeight: FontWeight.w500,
-    color: AppColors.text,
   );
 
   static const caption = TextStyle(

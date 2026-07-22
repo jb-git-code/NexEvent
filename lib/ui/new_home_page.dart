@@ -8,7 +8,6 @@ import 'package:nexevent/ui/feed.dart';
 import 'package:nexevent/ui/comm.dart';
 import 'package:nexevent/ui/explore.dart';
 import 'package:nexevent/ui/dashboard.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class NewHomePage extends ConsumerStatefulWidget {
   const NewHomePage({super.key});

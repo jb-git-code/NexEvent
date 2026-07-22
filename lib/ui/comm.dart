@@ -264,7 +264,7 @@ class _CommunityPageState extends State<CommunityPage> {
         title: Row(
           children: [
             Text(
-              'Explore',
+              'Community',
               style: GoogleFonts.storyScript(
                 fontSize: 24,
 
