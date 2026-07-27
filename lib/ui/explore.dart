@@ -74,9 +74,8 @@ class _ExplorePageState extends State<ExplorePage> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 24, 16, 24),
         children: [
-          _SearchBar(controller: _searchController),
-          const SizedBox(height: 28),
-
+          // _SearchBar(controller: _searchController),
+          // const SizedBox(height: 28),
           const SizedBox(height: 20),
           GridView.builder(
             shrinkWrap: true,

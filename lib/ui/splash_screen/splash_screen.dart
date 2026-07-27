@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:nexevent/screens/auth/auth_gate.dart';
+import 'package:nexevent/ui/app_colors.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -77,13 +79,14 @@ class _SplashScreenState extends State<SplashScreen>
                   ),
                 ),
               ),
-              const Text(
+              Text(
                 _appName,
-                style: TextStyle(
-                  color: Color(0xFF1F3A5F),
-                  fontSize: 32,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.5,
+                style: GoogleFonts.storyScript(
+                  fontSize: 28,
+
+                  fontWeight: FontWeight.bold,
+
+                  color: AppColors.navBg,
                 ),
               ),
             ],

@@ -2,6 +2,9 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:nexevent/models/blog_model.dart';
+import 'package:nexevent/ui/app_colors.dart';
+import 'package:nexevent/ui/blogs/blog_detail_page.dart';
 import 'package:nexevent/ui/blogs/create_blogs.dart';
 import 'package:nexevent/ui/clubs/channel_detail_page.dart';
 
@@ -420,8 +423,8 @@ class _CommunityBody extends StatelessWidget {
         return ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
           children: [
-            _SearchBar(controller: searchController, onChanged: onQueryChanged),
-            const SizedBox(height: 12),
+            // _SearchBar(controller: searchController, onChanged: onQueryChanged),
+            // const SizedBox(height: 12),
             _StatsStrip(
               joinedCount: joinedChannels.length,
               activeTodayCount: todaysCount,
@@ -539,27 +542,27 @@ class _StatsStrip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(Icons.groups, size: 16, color: Colors.grey.shade600),
+        Icon(Icons.groups, size: 16, color: AppColors.navBg),
         const SizedBox(width: 6),
         Text(
           '$joinedCount channels joined',
           style: TextStyle(
             fontSize: 13,
-            color: Colors.grey.shade700,
+            color: AppColors.navBg,
             fontWeight: FontWeight.w500,
           ),
         ),
-        Text('  •  ', style: TextStyle(color: Colors.grey.shade400)),
-        Icon(Icons.bolt, size: 16, color: Colors.grey.shade600),
-        const SizedBox(width: 4),
-        Text(
-          '$activeTodayCount new today',
-          style: TextStyle(
-            fontSize: 13,
-            color: Colors.grey.shade700,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
+        // const Spacer(),
+        // Icon(Icons.bolt, size: 16, color: AppColors.navBg),
+        // const SizedBox(width: 4),
+        // Text(
+        //   '$activeTodayCount new today',
+        //   style: TextStyle(
+        //     fontSize: 13,
+        //     color: AppColors.navBg,
+        //     fontWeight: FontWeight.w500,
+        //   ),
+        // ),
       ],
     );
   }
@@ -643,7 +646,7 @@ class _ClubMiniCard extends StatelessWidget {
         width: 130,
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.accentPurple,
           borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
@@ -678,19 +681,19 @@ class _ClubMiniCard extends StatelessWidget {
               channel.category,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 11, color: Colors.grey.shade600),
+              style: TextStyle(fontSize: 11, color: AppColors.text),
             ),
             const Spacer(),
             Row(
               children: [
-                Icon(Icons.people_alt, size: 13, color: Colors.blue.shade700),
+                Icon(Icons.people_alt, size: 13, color: AppColors.navBg),
                 const SizedBox(width: 3),
                 Text(
                   '${channel.memberCount}',
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
-                    color: Colors.blue.shade700,
+                    color: AppColors.navBg,
                   ),
                 ),
               ],
@@ -914,6 +917,20 @@ class BlogPost {
       createdAt: (data['createdAt'] as Timestamp?)?.toDate(),
     );
   }
+
+  Map<String, dynamic> toMap() {
+    return {
+      'title': title,
+
+      'description': description,
+
+      'author': author,
+
+      'imageUrl': imageUrl,
+
+      'createdAt': createdAt == null ? null : Timestamp.fromDate(createdAt!),
+    };
+  }
 }
 
 class _BlogSection extends StatelessWidget {
@@ -969,7 +986,13 @@ class _BlogCard extends StatelessWidget {
     return InkWell(
       borderRadius: BorderRadius.circular(16),
       onTap: () {
-        // TODO: navigate to a blog detail page once that exists
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) =>
+                BlogDetailPage(blog: BlogModel.fromMap(post.toMap(), post.id)),
+          ),
+        );
       },
       child: Container(
         width: 220,

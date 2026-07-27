@@ -99,7 +99,7 @@ class _NexEventDashboardPolyState extends ConsumerState<NexEventDashboardPoly> {
                 ),
                 SizedBox(width: 8),
                 Text(
-                  cu?.name ?? "Guest",
+                  (cu?.name.trim().split(RegExp(r'\s+')).first) ?? 'Guest',
                   style: TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.w600,

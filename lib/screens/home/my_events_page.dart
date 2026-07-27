@@ -460,12 +460,6 @@ class _TicketFuture extends ConsumerWidget {
                   ),
                 ),
               ),
-
-              // Punch-hole notches on the tear-line
-              Positioned(top: -7, right: _stubWidth - 7, child: _notch()),
-              Positioned(bottom: -7, right: _stubWidth - 7, child: _notch()),
-
-              // Cancel button — floats at the top-right corner
               Positioned(
                 top: -8,
                 right: -6,
