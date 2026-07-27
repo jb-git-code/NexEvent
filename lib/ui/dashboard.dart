@@ -155,11 +155,12 @@ class _NexEventDashboardPolyState extends ConsumerState<NexEventDashboardPoly> {
       },
       child: Container(
         decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [AppColors.primary, AppColors.primaryDark],
-          ),
+          // gradient: const LinearGradient(
+          //   begin: Alignment.topLeft,
+          //   end: Alignment.bottomRight,
+          //   colors: [AppColors.primary],
+          // ),
+          color: AppColors.primary,
           borderRadius: BorderRadius.circular(22),
         ),
         child: ClipRRect(
