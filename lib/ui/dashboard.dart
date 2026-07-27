@@ -1,4 +1,5 @@
 import 'dart:ui';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
@@ -328,7 +329,7 @@ class _NexEventDashboardPolyState extends ConsumerState<NexEventDashboardPoly> {
         'Look for things',
         Icons.data_object,
         Color.fromARGB(255, 232, 47, 6),
-        true,
+        false,
         (context) => LostFoundPage(),
       ),
 

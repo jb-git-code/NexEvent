@@ -176,20 +176,20 @@ class CreativeCornerPage extends StatelessWidget {
         foregroundColor: AppColors.text,
       ),
       body: const CreativeFeed(),
-      floatingActionButton: TextButton.icon(
-        style: ButtonStyle(
-          backgroundColor: WidgetStatePropertyAll(AppColors.accentGreen),
-          foregroundColor: WidgetStatePropertyAll(AppColors.card),
-        ),
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => CreativePost()),
-          );
-        },
-        label: Text('create'),
-        icon: Icon(Icons.create),
-      ),
+      // floatingActionButton: TextButton.icon(
+      //   style: ButtonStyle(
+      //     backgroundColor: WidgetStatePropertyAll(AppColors.accentGreen),
+      //     foregroundColor: WidgetStatePropertyAll(AppColors.card),
+      //   ),
+      //   onPressed: () {
+      //     Navigator.push(
+      //       context,
+      //       MaterialPageRoute(builder: (context) => CreativePost()),
+      //     );
+      //   },
+      //   label: Text('create'),
+      //   icon: Icon(Icons.create),
+      // ),
     );
   }
 }
