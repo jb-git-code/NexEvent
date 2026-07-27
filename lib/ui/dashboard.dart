@@ -170,7 +170,7 @@ class _NexEventDashboardPolyState extends ConsumerState<NexEventDashboardPoly> {
               // pattern layer — sits behind content
               // Positioned.fill(
               //   child: Opacity(
-              //     opacity: 1,
+              //     opacity: 1, 
 
               //     child: SvgPicture.asset(
               //       "assets/bg/blob-scene-haikei.svg",
