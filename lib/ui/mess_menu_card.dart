@@ -249,35 +249,35 @@ class _MenuCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Expanded(
-            child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(16),
-              color: Colors.white,
-              child: isLoading
-                  ? const Center(child: CircularProgressIndicator())
-                  : hasItems
-                  ? SingleChildScrollView(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          for (final item in meal!.items)
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 6),
-                              child: Text(
-                                item,
-                                style: const TextStyle(fontSize: 16),
-                              ),
+          Container(
+            width: double.infinity,
+            height: 150,
+            padding: const EdgeInsets.all(16),
+            color: Colors.white,
+            child: isLoading
+                ? const Center(child: CircularProgressIndicator())
+                : hasItems
+                ? SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        for (final item in meal!.items)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 6),
+                            child: Text(
+                              item,
+                              style: const TextStyle(fontSize: 16),
                             ),
-                        ],
-                      ),
-                    )
-                  : const Text(
-                      'No menu uploaded',
-                      style: TextStyle(fontSize: 16, color: Color(0xFF1F3A5F)),
+                          ),
+                      ],
                     ),
-            ),
+                  )
+                : const Text(
+                    'No menu uploaded',
+                    style: TextStyle(fontSize: 16, color: Color(0xFF1F3A5F)),
+                  ),
           ),
+          const Spacer(),
           Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
