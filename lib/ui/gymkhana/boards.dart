@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nexevent/ui/app_colors.dart';
 import 'package:nexevent/ui/clubs/channel_detail_page.dart';
 import 'package:nexevent/ui/comm.dart'
     show ChannelModel, CommunityRepository, iconFor;
@@ -256,7 +257,7 @@ class ClubTile extends StatelessWidget {
                       Icon(
                         Icons.people_alt,
                         size: 16,
-                        color: Colors.blue.shade700,
+                        color: AppColors.accentDeep,
                       ),
                       const SizedBox(width: 4),
                       Text(
@@ -264,7 +265,7 @@ class ClubTile extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
-                          color: Colors.blue.shade700,
+                          color: AppColors.accentDeep,
                         ),
                       ),
                       const SizedBox(width: 4),
@@ -272,7 +273,7 @@ class ClubTile extends StatelessWidget {
                         'members',
                         style: TextStyle(
                           fontSize: 14,
-                          color: Colors.blue.shade400,
+                          color: AppColors.accentDeep,
                         ),
                       ),
                     ],

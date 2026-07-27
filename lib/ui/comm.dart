@@ -425,12 +425,10 @@ class _CommunityBody extends StatelessWidget {
           children: [
             // _SearchBar(controller: searchController, onChanged: onQueryChanged),
             // const SizedBox(height: 12),
-            _StatsStrip(
-              joinedCount: joinedChannels.length,
-              activeTodayCount: todaysCount,
-            ),
-
-            const SizedBox(height: 20),
+            // _StatsStrip(
+            //   joinedCount: joinedChannels.length,
+            //   activeTodayCount: todaysCount,
+            // ),
             if (trendingTop.isNotEmpty) ...[
               const _SectionHeading(text: 'Trending Clubs'),
               const SizedBox(height: 10),
@@ -646,7 +644,7 @@ class _ClubMiniCard extends StatelessWidget {
         width: 130,
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: AppColors.accentPurple,
+          color: AppColors.card,
           borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
@@ -998,7 +996,7 @@ class _BlogCard extends StatelessWidget {
         width: 220,
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.card,
           borderRadius: BorderRadius.circular(16),
         ),
         child: Column(

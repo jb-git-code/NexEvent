@@ -20,11 +20,18 @@ class EventsPage extends ConsumerStatefulWidget {
 }
 
 class _EventsPageState extends ConsumerState<EventsPage> {
-  static const _bg = Color(0xFFF8FAFC);
-  static const _primary = Color(0xFF4361EE);
   static const _text = Color(0xFF14151A);
-  static const _muted = Color(0xFF64748B);
-  static const _navBg = Color(0xFF232742);
+
+  //color shade
+
+  static const _shade900 = Color(0xFF0F2A1D); // darkest
+  static const _shade500 = Color(0xFF6B9071);
+
+  //change
+
+  static const _bg = Colors.white;
+  static const _primary = _shade900; // headings, primary text
+  static const _muted =_shade500; // subtitles, timestamps // bottom nav background
 
   String _query = '';
 

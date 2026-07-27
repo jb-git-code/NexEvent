@@ -197,6 +197,19 @@ class _MealChip extends StatelessWidget {
     required this.onTap,
   });
 
+  static const _text = Color(0xFF14151A);
+
+  //color shade
+
+  static const _shade900 = Color(0xFF0F2A1D); // darkest
+  static const _shade500 = Color(0xFF6B9071);
+
+  //change
+
+  static const _bg = Colors.white;
+  static const _primary = _shade900; // headings, primary text
+  static const _muted = _shade500;
+
   @override
   Widget build(BuildContext context) {
     return InkWell(
@@ -209,15 +222,13 @@ class _MealChip extends StatelessWidget {
         decoration: BoxDecoration(
           color: isSelected ? Colors.white : const Color(0xFFECECEC),
           borderRadius: BorderRadius.circular(24),
-          border: isSelected
-              ? Border.all(color: const Color(0xFF3D5AFE), width: 1.5)
-              : null,
+          border: isSelected ? Border.all(color: _primary, width: 1.5) : null,
         ),
         child: Text(
           label,
           style: TextStyle(
             fontSize: 15,
-            color: isSelected ? const Color(0xFF3D5AFE) : Colors.black87,
+            color: isSelected ? _primary : Colors.black87,
             fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
           ),
         ),
@@ -240,7 +251,7 @@ class _MenuCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         border: Border.all(
-          color: const Color(0xFF3D5AFE),
+          color: _MealChip._primary,
           width: 1.5,
           strokeAlign: BorderSide.strokeAlignOutside,
         ),
@@ -281,7 +292,7 @@ class _MenuCard extends StatelessWidget {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            color: const Color(0xFF3D5AFE),
+            color: _MealChip._primary,
             child: Text(
               meal != null && meal!.time.isNotEmpty ? meal!.time : '—',
               style: const TextStyle(

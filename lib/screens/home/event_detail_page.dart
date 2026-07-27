@@ -7,6 +7,7 @@ import 'package:nexevent/models/registration_model.dart';
 import 'package:nexevent/screens/admin/edit_event_page.dart';
 import 'package:nexevent/services/firestore_service.dart';
 import 'package:nexevent/services/notification_service.dart';
+import 'package:nexevent/ui/app_colors.dart';
 import 'package:uuid/uuid.dart';
 import 'package:nexevent/widgets/grid_background.dart';
 
@@ -439,7 +440,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
                           Expanded(
                             child: ElevatedButton(
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFF111111),
+                                backgroundColor: AppColors.text,
                                 foregroundColor: Colors.white,
                                 elevation: 0,
                                 padding: const EdgeInsets.symmetric(

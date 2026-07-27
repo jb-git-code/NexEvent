@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:nexevent/ui/comm.dart'
     show ChannelModel, AnnouncementModel, iconFor;
+
 class ChannelDetailPage extends StatefulWidget {
   final ChannelModel channel;
   const ChannelDetailPage({super.key, required this.channel});
@@ -391,6 +392,7 @@ class _PeopleTab extends StatelessWidget {
     return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
       stream: FirebaseFirestore.instance
           .collection('users')
+          .where('role', isEqualTo: 'admin')
           .where('joinedChannels', arrayContains: channelId)
           .snapshots(),
       builder: (context, snap) {

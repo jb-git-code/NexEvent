@@ -143,9 +143,13 @@ class _IdCard extends StatelessWidget {
   });
 
   String _computeValidity() {
-    final year = int.parse(batch.substring(5));
+    if (batch.length < 6) {
+      return "Invalid Batch";
+    }
 
+    final year = int.parse(batch.substring(5));
     final gradYear = 2000 + year;
+
     return '31/07/$gradYear';
   }
 
@@ -309,6 +313,9 @@ class _GeneralTab extends StatelessWidget {
           icon: Icons.notifications_outlined,
           label: 'Notifications',
           trailing: Switch(
+            activeColor: AppColors.primary,
+            activeThumbColor: AppColors.accentDeep,
+            inactiveTrackColor: AppColors.accentSoft,
             value: notificationsEnabled,
             onChanged: onNotificationsChanged,
           ),

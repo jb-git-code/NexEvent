@@ -1,45 +1,43 @@
 import 'package:flutter/material.dart';
 
-/// NexEvent — Polychrome color palette
-/// Single source of truth. Import this everywhere instead of
-/// hardcoding hex values inside each screen.
 class AppColors {
   AppColors._();
 
+  // ── Monochrome green ramp (source palette) ─────────────
+  static const _shade900 = Color(0xFF0F2A1D); // darkest
+  static const _shade700 = Color(0xFF375534);
+  static const _shade500 = Color(0xFF6B9071);
+  static const _shade300 = Color(0xFFAEC3B0);
+  static const _shade100 = Color(0xFFE3EED4); // lightest
+
   // ── Base ────────────────────────────────────────────────
   static const background = Colors.white;
-  static const text = Color(0xFF14151A); // headings, primary text
-  static const muted = Color(0xFF8A8D9A); // subtitles, timestamps
-  static const card = Color(0xFFF3F4F7); // neutral card / chip fill
-  static const border = Color(0xFFE7E8ED); // hairline borders
-  static const navBg = Color(0xFF232742); // bottom nav background (navy/slate)
+  static const text = _shade900; // headings, primary text
+  static const muted = _shade500; // subtitles, timestamps
+  static const card = _shade100; // neutral card / chip fill
+  static const border = _shade300; // hairline borders
+  static const navBg = _shade900; // bottom nav background
 
   // ── Primary ─────────────────────────────────────────────
-  static const primary = Color(0xFF4361EE); // indigo-blue, main accent
-  static const primaryDark = Color(0xFF2F49C9); // gradient end / pressed state
-  static const primaryTint = Color(0x144361EE); // primary @ 8% opacity fill
+  static const primary = _shade700; // main accent
+  static const primaryDark = _shade900; // gradient end / pressed state
+  static const primaryTint = Color(0x14375534); // primary @ 8% opacity fill
 
-  // ── Category / accent colors ───────────────────────────
-  // Reused consistently: same category = same color everywhere
-  // (Feed post, Explore chip, Communities channel, Services card).
-  static const accentPurple = Color(0xFF9B6BFF); // Cultural / Clubs
-  static const accentGreen = Color(0xFF20C997); // Tech / Campus Map
-  static const accentOrange = Color(0xFFFF9F43); // Sports / Marketplace badge
-  static const accentPink = Color(0xFFEE6C9C); // Marketplace / Announcements
+  // ── Monochrome "accents" — same hue, different weights ──
+  // No hue variety in a monochrome system, so categories are told
+  // apart by shade + a left-border/icon weight instead of color.
+  static const accentDeep = _shade900; // Keynote
+  static const accentStrong = _shade700; // Workshops / Tech
+  static const accentMid = _shade500; // Cultural / Clubs
+  static const accentSoft = _shade300; // Sports / Campus Map
+  static const accentPale = _shade100; // Marketplace / Announcements badge
 
   static const categoryColors = <String, Color>{
-    'Keynote': primary,
-    'Workshops': accentGreen,
-    'Cultural': accentPurple,
-    'Sports': accentOrange,
-    'Marketplace': accentPink,
-    'Tech': accentGreen,
+    'Keynote': accentDeep,
+    'Workshops': accentStrong,
+    'Cultural': accentMid,
+    'Sports': accentSoft,
+    'Marketplace': accentPale,
+    'Tech': accentStrong,
   };
-
-  // ── Map-specific ────────────────────────────────────────
-  static const mapRiver = Color(0xFFBFDCF7);
-  static const mapGreenZone = Color(0xFFE4F0D8);
-  static const mapRoad = Color(0xFFD8DAE2);
-  static const mapTrack = Color(0xFFFCD9C0);
-  static const mapGateMarker = Color(0xFFFFCB77);
 }

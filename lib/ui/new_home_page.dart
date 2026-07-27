@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexevent/models/user_model.dart';
 import 'package:nexevent/providers/user_provider.dart';
+import 'package:nexevent/ui/app_colors.dart';
 import 'package:nexevent/ui/feed.dart';
 import 'package:nexevent/ui/comm.dart';
 import 'package:nexevent/ui/explore.dart';
@@ -82,7 +83,7 @@ class NexEventBottomNav extends StatelessWidget {
   });
 
   static const _text = Color(0xFF14151A);
-  static const _primary = Color(0xFF4361EE);
+  static const _primary = AppColors.primary;
 
   static const _items = [
     _NavItem('Home', Icons.home_rounded),

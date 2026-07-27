@@ -28,9 +28,18 @@ class NexEventDashboardPoly extends ConsumerStatefulWidget {
 
 class _NexEventDashboardPolyState extends ConsumerState<NexEventDashboardPoly> {
   static const _text = Color(0xFF14151A);
-  static const _muted = Color(0xFF8A8D9A);
-  static const _primary = Color(0xFF4361EE); // indigo-blue, main accent
+
+  //color shade
+
+  static const _shade900 = Color(0xFF0F2A1D); // darkest
+  static const _shade500 = Color(0xFF6B9071);
+
+  //change
+
   static const _bg = Colors.white;
+  static const _primary = _shade900; // headings, primary text
+  static const _muted =
+      _shade500; // subtitles, timestamps // bottom nav background
 
   @override
   Widget build(BuildContext context) {
@@ -49,13 +58,13 @@ class _NexEventDashboardPolyState extends ConsumerState<NexEventDashboardPoly> {
             _passBanner(),
             const SizedBox(height: 28),
             _divider(),
-            const SizedBox(height: 24),
+            const SizedBox(height: 16),
             (cu == null)
                 ? Center(child: CircularProgressIndicator())
                 : (cu.role == 'admin')
                 ? _adminDashboard()
                 : const SizedBox(),
-            const SizedBox(height: 24),
+            // const SizedBox(height: 24),
             const Text(
               'Services',
               style: TextStyle(
@@ -146,11 +155,11 @@ class _NexEventDashboardPolyState extends ConsumerState<NexEventDashboardPoly> {
       },
       child: Container(
         decoration: BoxDecoration(
-          // gradient: const LinearGradient(
-          //   begin: Alignment.topLeft,
-          //   end: Alignment.bottomRight,
-          //   // colors: [AppColors.primary, AppColors.primaryDark],
-          // ),
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [AppColors.primary, AppColors.primaryDark],
+          ),
           borderRadius: BorderRadius.circular(22),
         ),
         child: ClipRRect(
@@ -158,17 +167,17 @@ class _NexEventDashboardPolyState extends ConsumerState<NexEventDashboardPoly> {
           child: Stack(
             children: [
               // pattern layer — sits behind content
-              Positioned.fill(
-                child: Opacity(
-                  opacity: 1,
+              // Positioned.fill(
+              //   child: Opacity(
+              //     opacity: 1,
 
-                  child: SvgPicture.asset(
-                    "assets/bg/blob-scene-haikei.svg",
+              //     child: SvgPicture.asset(
+              //       "assets/bg/blob-scene-haikei.svg",
 
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ),
+              //       fit: BoxFit.cover,
+              //     ),
+              //   ),
+              // ),
               // actual card content on top
               Padding(
                 padding: const EdgeInsets.all(20),
@@ -283,7 +292,7 @@ class _NexEventDashboardPolyState extends ConsumerState<NexEventDashboardPoly> {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF4F46E5), Color(0xFF312E81)],
+          colors: [AppColors.primary, AppColors.primaryDark],
         ),
         border: Border.all(color: Colors.white.withOpacity(0.12), width: 1),
       ),
@@ -328,7 +337,8 @@ class _NexEventDashboardPolyState extends ConsumerState<NexEventDashboardPoly> {
         'Lost & Found',
         'Look for things',
         Icons.data_object,
-        Color.fromARGB(255, 232, 47, 6),
+        // Color.fromARGB(255, 232, 47, 6),
+        AppColors.accentStrong,
         false,
         (context) => LostFoundPage(),
       ),
@@ -337,7 +347,7 @@ class _NexEventDashboardPolyState extends ConsumerState<NexEventDashboardPoly> {
         'Quick Links',
         'Navigate easily',
         Icons.link_sharp,
-        Color(0xFF20C997),
+        AppColors.accentStrong,
         false,
         (context) => QuickLinksPage(),
       ),
@@ -345,7 +355,7 @@ class _NexEventDashboardPolyState extends ConsumerState<NexEventDashboardPoly> {
         'Announcements',
         'Updates',
         Icons.campaign_rounded,
-        Color.fromARGB(255, 248, 7, 96),
+        AppColors.accentStrong,
         false,
         (context) => AllAnnouncements(),
       ),
@@ -354,7 +364,7 @@ class _NexEventDashboardPolyState extends ConsumerState<NexEventDashboardPoly> {
         'Creative Corner',
         'Create something',
         Icons.create,
-        Color.fromARGB(255, 33, 212, 232),
+        AppColors.accentStrong,
         false,
         (context) => CreativeCornerPage(),
       ),

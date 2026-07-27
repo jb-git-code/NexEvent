@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:nexevent/ui/app_colors.dart';
 
 import 'lost_found_page.dart';
 
@@ -8,6 +9,19 @@ class LostFoundDetailPage extends StatelessWidget {
   const LostFoundDetailPage({super.key, required this.item});
 
   Future<void> contactReporter() async {}
+
+  static const _text = Color(0xFF14151A);
+
+  //color shade
+
+  static const _shade900 = Color(0xFF0F2A1D); // darkest
+  static const _shade500 = Color(0xFF6B9071);
+
+  //change
+
+  static const _bg = Colors.white;
+  static const _primary = _shade900; // headings, primary text
+  static const _muted = _shade500;
 
   @override
   Widget build(BuildContext context) {
@@ -189,7 +203,7 @@ class LostFoundDetailPage extends StatelessWidget {
                   style: TextStyle(color: Colors.white, fontSize: 16),
                 ),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF3D5AFE),
+                  backgroundColor: AppColors.primaryDark,
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(30),

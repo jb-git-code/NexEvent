@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexevent/providers/user_provider.dart';
 import 'package:nexevent/screens/community/community_detail_page.dart';
 import 'package:nexevent/services/firestore_service.dart';
+import 'package:nexevent/ui/app_colors.dart';
 
 class AllAnnouncements extends ConsumerStatefulWidget {
   const AllAnnouncements({super.key});
@@ -225,12 +226,12 @@ class _AnnouncementCard extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: Colors.orange.withOpacity(0.12),
+                    color: AppColors.accentPale,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: const Icon(
                     Icons.campaign_rounded,
-                    color: Colors.deepOrange,
+                    color: AppColors.accentDeep,
                     size: 22,
                   ),
                 ),
@@ -372,6 +373,7 @@ class _AnnouncementCard extends StatelessWidget {
     return '${date.day}/${date.month}/${date.year}';
   }
 }
+
 class _CountBadge extends StatelessWidget {
   final IconData icon;
   final Color color;

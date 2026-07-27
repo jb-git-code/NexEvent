@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexevent/providers/user_provider.dart';
 import 'package:nexevent/services/firestore_service.dart';
+import 'package:nexevent/ui/app_colors.dart'; // adjust import path to match your project
 
 class AnnouncementDetailPage extends ConsumerStatefulWidget {
   const AnnouncementDetailPage({
@@ -46,8 +47,8 @@ class _AnnouncementDetailPageState
         .doc(commentId)
         .set({
           "id": commentId,
-          "userName": user!.name, // later currentUser.name
-          "userId": user.uid, // later currentUser.uid
+          "userName": user!.name,
+          "userId": user.uid,
           "comment": commentController.text.trim(),
           "branch": user.branch,
           "batch": user.batch,
@@ -96,7 +97,6 @@ class _AnnouncementDetailPageState
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     isLiked();
   }
@@ -104,77 +104,111 @@ class _AnnouncementDetailPageState
   @override
   Widget build(BuildContext context) {
     final currentUser = ref.watch(currentUserProvider);
-    return Scaffold(
-      appBar: AppBar(title: const Text("Announcement")),
 
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      appBar: AppBar(
+        backgroundColor: AppColors.background,
+        surfaceTintColor: AppColors.background,
+        elevation: 0,
+        foregroundColor: AppColors.text,
+        title: const Text(
+          "Announcement",
+          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 17),
+        ),
+      ),
       body: Column(
         children: [
           // Announcement Card
-          Card(
-            margin: const EdgeInsets.all(12),
-
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Column(
+          Container(
+            margin: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: AppColors.card,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: AppColors.border, width: 0.8),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-
                     children: [
                       Text(
                         widget.title,
                         style: const TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.text,
                         ),
                       ),
-
-                      const SizedBox(height: 10),
-
-                      Text(widget.content),
-                    ],
-                  ),
-                  Row(
-                    children: [
-                      IconButton(
-                        onPressed: toggleLike,
-
-                        icon: Icon(
-                          isliked ? Icons.favorite : Icons.favorite_border,
-
-                          color: isliked ? Colors.red : null,
+                      const SizedBox(height: 8),
+                      Text(
+                        widget.content,
+                        style: TextStyle(
+                          fontSize: 14,
+                          height: 1.4,
+                          color: AppColors.text.withOpacity(0.75),
                         ),
-                      ),
-
-                      StreamBuilder(
-                        stream: FirebaseFirestore.instance
-                            .collection("announcements")
-                            .doc(widget.announcementId)
-                            .collection("likes")
-                            .snapshots(),
-
-                        builder: (context, snapshot) {
-                          if (!snapshot.hasData) {
-                            return const Text("0");
-                          }
-
-                          return Text(snapshot.data!.docs.length.toString());
-                        },
                       ),
                     ],
                   ),
-                ],
-              ),
+                ),
+                const SizedBox(width: 8),
+                Column(
+                  children: [
+                    IconButton(
+                      onPressed: toggleLike,
+                      visualDensity: VisualDensity.compact,
+                      icon: Icon(
+                        isliked ? Icons.favorite : Icons.favorite_border,
+                        color: isliked ? AppColors.primary : AppColors.muted,
+                        size: 22,
+                      ),
+                    ),
+                    StreamBuilder(
+                      stream: FirebaseFirestore.instance
+                          .collection("announcements")
+                          .doc(widget.announcementId)
+                          .collection("likes")
+                          .snapshots(),
+                      builder: (context, snapshot) {
+                        final count = snapshot.hasData
+                            ? snapshot.data!.docs.length.toString()
+                            : "0";
+                        return Text(
+                          count,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: AppColors.muted,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              ],
             ),
           ),
 
-          const Divider(),
+          Divider(height: 1, thickness: 0.8, color: AppColors.border),
 
-          const Text(
-            "Comments",
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
+            child: Row(
+              children: [
+                Text(
+                  "Comments",
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.text,
+                  ),
+                ),
+              ],
+            ),
           ),
 
           // Comments List
@@ -186,153 +220,159 @@ class _AnnouncementDetailPageState
                   .collection("comments")
                   .orderBy("createdAt", descending: true)
                   .snapshots(),
-
               builder: (context, snapshot) {
                 if (!snapshot.hasData) {
-                  return const Center(child: CircularProgressIndicator());
+                  return Center(
+                    child: CircularProgressIndicator(
+                      color: AppColors.primary,
+                      strokeWidth: 2,
+                    ),
+                  );
                 }
 
                 final docs = snapshot.data!.docs;
 
                 if (docs.isEmpty) {
-                  return const Center(child: Text("No comments yet"));
+                  return Center(
+                    child: Text(
+                      "No comments yet",
+                      style: TextStyle(color: AppColors.muted, fontSize: 13),
+                    ),
+                  );
                 }
 
                 return ListView.builder(
-                  padding: const EdgeInsets.all(12),
+                  padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
                   itemCount: docs.length,
                   itemBuilder: (context, index) {
                     final data = docs[index].data();
 
-                    return Card(
-                      margin: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 5,
-                      ),
-                      elevation: 0,
-                      color: Theme.of(context).colorScheme.surface,
-                      shape: RoundedRectangleBorder(
+                    return Container(
+                      margin: const EdgeInsets.only(bottom: 10),
+                      padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
+                      decoration: BoxDecoration(
+                        color: AppColors.background,
                         borderRadius: BorderRadius.circular(14),
-                        side: BorderSide(
-                          color: Colors.grey.shade300,
-                          width: 0.8,
-                        ),
+                        border: Border.all(color: AppColors.border, width: 0.8),
                       ),
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                CircleAvatar(
-                                  radius: 16,
-                                  backgroundColor: Theme.of(
-                                    context,
-                                  ).colorScheme.primary,
-                                  child: Text(
-                                    data["userName"][0].toUpperCase(),
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 13,
-                                    ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              CircleAvatar(
+                                radius: 15,
+                                backgroundColor: AppColors.primary,
+                                child: Text(
+                                  data["userName"][0].toUpperCase(),
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 12,
                                   ),
                                 ),
-
-                                const SizedBox(width: 10),
-
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        data["userName"],
-                                        style: const TextStyle(
-                                          fontWeight: FontWeight.w600,
-                                          fontSize: 14,
-                                        ),
-                                      ),
-                                      Text(
-                                        "${data["branch"]} • ${data["batch"]}",
-                                        style: TextStyle(
-                                          color: Colors.grey.shade600,
-                                          fontSize: 11,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-
-                                if (data["userId"] == currentUser!.uid ||
-                                    currentUser.role == "admin")
-                                  Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: IconButton(
-                                      constraints: const BoxConstraints(),
-                                      padding: EdgeInsets.zero,
-                                      splashRadius: 18,
-                                      icon: const Icon(
-                                        Icons.delete_outline_rounded,
-                                        color: Colors.red,
-                                        size: 20,
-                                      ),
-                                      onPressed: () async {
-                                        showDialog(
-                                          context: context,
-                                          builder: (_) => AlertDialog(
-                                            title: const Text(
-                                              "Delete Comment?",
-                                            ),
-                                            content: const Text(
-                                              "Are you sure you want to permanently delete this comment?",
-                                            ),
-                                            actions: [
-                                              TextButton(
-                                                onPressed: () =>
-                                                    Navigator.pop(context),
-                                                child: const Text("Cancel"),
-                                              ),
-                                              TextButton(
-                                                onPressed: () async {
-                                                  await FirebaseFirestore
-                                                      .instance
-                                                      .collection(
-                                                        "announcements",
-                                                      )
-                                                      .doc(
-                                                        widget.announcementId,
-                                                      )
-                                                      .collection("comments")
-                                                      .doc(data["id"])
-                                                      .delete();
-                                                  Navigator.pop(context);
-                                                },
-                                                child: const Text("Delete"),
-                                              ),
-                                            ],
-                                          ),
-                                        );
-
-                                        // Navigator.pop(context);
-                                      },
-                                    ),
-                                  ),
-                              ],
-                            ),
-
-                            const SizedBox(height: 8),
-
-                            Text(
-                              data["comment"],
-                              style: const TextStyle(
-                                fontSize: 14,
-                                height: 1.35,
                               ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      data["userName"],
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 13.5,
+                                        color: AppColors.text,
+                                      ),
+                                    ),
+                                    Text(
+                                      "${data["branch"]} • ${data["batch"]}",
+                                      style: TextStyle(
+                                        color: AppColors.muted,
+                                        fontSize: 11,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              if (data["userId"] == currentUser!.uid ||
+                                  currentUser.role == "admin")
+                                InkWell(
+                                  borderRadius: BorderRadius.circular(20),
+                                  onTap: () {
+                                    showDialog(
+                                      context: context,
+                                      builder: (_) => AlertDialog(
+                                        backgroundColor: AppColors.background,
+                                        title: const Text(
+                                          "Delete Comment?",
+                                          style: TextStyle(
+                                            color: AppColors.text,
+                                          ),
+                                        ),
+                                        content: Text(
+                                          "Are you sure you want to permanently delete this comment?",
+                                          style: TextStyle(
+                                            color: AppColors.text.withOpacity(
+                                              0.75,
+                                            ),
+                                          ),
+                                        ),
+                                        actions: [
+                                          TextButton(
+                                            onPressed: () =>
+                                                Navigator.pop(context),
+                                            child: Text(
+                                              "Cancel",
+                                              style: TextStyle(
+                                                color: AppColors.muted,
+                                              ),
+                                            ),
+                                          ),
+                                          TextButton(
+                                            onPressed: () async {
+                                              await FirebaseFirestore.instance
+                                                  .collection("announcements")
+                                                  .doc(widget.announcementId)
+                                                  .collection("comments")
+                                                  .doc(data["id"])
+                                                  .delete();
+                                              if (context.mounted) {
+                                                Navigator.pop(context);
+                                              }
+                                            },
+                                            child: const Text(
+                                              "Delete",
+                                              style: TextStyle(
+                                                color: Colors.redAccent,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    );
+                                  },
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Icon(
+                                      Icons.delete_outline_rounded,
+                                      color: Colors.redAccent.withOpacity(0.85),
+                                      size: 19,
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            data["comment"],
+                            style: TextStyle(
+                              fontSize: 13.5,
+                              height: 1.35,
+                              color: AppColors.text.withOpacity(0.85),
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     );
                   },
@@ -342,24 +382,56 @@ class _AnnouncementDetailPageState
           ),
 
           // Comment Box
-          Padding(
-            padding: const EdgeInsets.all(10),
-
-            child: Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: commentController,
-
-                    decoration: const InputDecoration(
-                      hintText: "Write a comment...",
-                      border: OutlineInputBorder(),
+          Container(
+            padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+            decoration: BoxDecoration(
+              color: AppColors.background,
+              border: Border(
+                top: BorderSide(color: AppColors.border, width: 0.8),
+              ),
+            ),
+            child: SafeArea(
+              top: false,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: commentController,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: AppColors.text,
+                      ),
+                      decoration: InputDecoration(
+                        hintText: "Write a comment...",
+                        hintStyle: TextStyle(color: AppColors.muted),
+                        filled: true,
+                        fillColor: AppColors.card,
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 10,
+                        ),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(24),
+                          borderSide: BorderSide.none,
+                        ),
+                      ),
                     ),
                   ),
-                ),
-
-                IconButton(onPressed: addComment, icon: const Icon(Icons.send)),
-              ],
+                  const SizedBox(width: 8),
+                  Material(
+                    color: AppColors.primary,
+                    shape: const CircleBorder(),
+                    child: IconButton(
+                      onPressed: addComment,
+                      icon: const Icon(
+                        Icons.send_rounded,
+                        color: Colors.white,
+                        size: 19,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ],

@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:nexevent/ui/app_colors.dart';
 import 'lost_found_detail_page.dart';
 import 'report_item_page.dart';
 
@@ -165,7 +166,7 @@ class _LostFoundPageState extends State<LostFoundPage>
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
-        backgroundColor: const Color(0xFF3D5AFE),
+        backgroundColor: AppColors.primary,
         icon: const Icon(Icons.add, color: Colors.white),
         label: const Text('Report Item', style: TextStyle(color: Colors.white)),
         onPressed: () {

@@ -86,7 +86,7 @@ class _SplashScreenState extends State<SplashScreen>
 
                   fontWeight: FontWeight.bold,
 
-                  color: AppColors.navBg,
+                  color: AppColors.primaryDark,
                 ),
               ),
             ],

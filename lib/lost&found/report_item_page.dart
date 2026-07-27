@@ -4,6 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:nexevent/ui/app_colors.dart';
 
 import 'lost_found_page.dart';
 
@@ -36,7 +37,10 @@ class _ReportItemPageState extends State<ReportItemPage> {
   }
 
   Future<void> _pickImage() async {
-    final picked = await ImagePicker().pickImage(source: ImageSource.gallery, imageQuality: 80);
+    final picked = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 80,
+    );
     if (picked != null) {
       setState(() => _pickedImage = File(picked.path));
     }
@@ -45,6 +49,7 @@ class _ReportItemPageState extends State<ReportItemPage> {
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     final user = FirebaseAuth.instance.currentUser;
+    print('user -> $user');
     if (user == null) return;
 
     setState(() => _isSubmitting = true);
@@ -70,7 +75,9 @@ class _ReportItemPageState extends State<ReportItemPage> {
         status: 'open',
         reporterId: user.uid,
         reporterName: user.displayName ?? 'Unknown',
-        contactInfo: _contactController.text.trim().isEmpty ? null : _contactController.text.trim(),
+        contactInfo: _contactController.text.trim().isEmpty
+            ? null
+            : _contactController.text.trim(),
       );
 
       await LostFoundRepository().createItem(item);
@@ -88,14 +95,20 @@ class _ReportItemPageState extends State<ReportItemPage> {
         backgroundColor: const Color(0xFFF5F5F5),
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.black),
-        title: const Text('Report Item', style: TextStyle(color: Colors.black, fontWeight: FontWeight.w700)),
+        title: const Text(
+          'Report Item',
+          style: TextStyle(color: Colors.black, fontWeight: FontWeight.w700),
+        ),
       ),
       body: Form(
         key: _formKey,
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            _TypeToggle(selected: _type, onChanged: (t) => setState(() => _type = t)),
+            _TypeToggle(
+              selected: _type,
+              onChanged: (t) => setState(() => _type = t),
+            ),
             const SizedBox(height: 20),
             _ImagePickerBox(image: _pickedImage, onTap: _pickImage),
             const SizedBox(height: 20),
@@ -103,15 +116,19 @@ class _ReportItemPageState extends State<ReportItemPage> {
             TextFormField(
               controller: _titleController,
               decoration: _inputDecoration('e.g. Black wallet'),
-              validator: (v) => (v == null || v.trim().isEmpty) ? 'Required' : null,
+              validator: (v) =>
+                  (v == null || v.trim().isEmpty) ? 'Required' : null,
             ),
             const SizedBox(height: 16),
             _FieldLabel('Description'),
             TextFormField(
               controller: _descriptionController,
               maxLines: 4,
-              decoration: _inputDecoration('Describe the item, any identifying details...'),
-              validator: (v) => (v == null || v.trim().isEmpty) ? 'Required' : null,
+              decoration: _inputDecoration(
+                'Describe the item, any identifying details...',
+              ),
+              validator: (v) =>
+                  (v == null || v.trim().isEmpty) ? 'Required' : null,
             ),
             const SizedBox(height: 16),
             _FieldLabel('Category'),
@@ -128,8 +145,11 @@ class _ReportItemPageState extends State<ReportItemPage> {
             _FieldLabel('Location'),
             TextFormField(
               controller: _locationController,
-              decoration: _inputDecoration('e.g. H-12 Mess, Lecture Hall Complex'),
-              validator: (v) => (v == null || v.trim().isEmpty) ? 'Required' : null,
+              decoration: _inputDecoration(
+                'e.g. H-12 Mess, Lecture Hall Complex',
+              ),
+              validator: (v) =>
+                  (v == null || v.trim().isEmpty) ? 'Required' : null,
             ),
             const SizedBox(height: 16),
             _FieldLabel('Contact info (optional)'),
@@ -143,16 +163,25 @@ class _ReportItemPageState extends State<ReportItemPage> {
               child: ElevatedButton(
                 onPressed: _isSubmitting ? null : _submit,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF3D5AFE),
+                  backgroundColor: AppColors.accentDeep,
                   padding: const EdgeInsets.symmetric(vertical: 16),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(30),
+                  ),
                 ),
                 child: _isSubmitting
                     ? const SizedBox(
-                        height: 20, width: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                        height: 20,
+                        width: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: AppColors.accentDeep,
+                        ),
                       )
-                    : const Text('Submit Report', style: TextStyle(color: Colors.white, fontSize: 16)),
+                    : const Text(
+                        'Submit Report',
+                        style: TextStyle(color: Colors.white, fontSize: 16),
+                      ),
               ),
             ),
           ],
@@ -167,7 +196,10 @@ class _ReportItemPageState extends State<ReportItemPage> {
       filled: true,
       fillColor: Colors.white,
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide.none,
+      ),
     );
   }
 }
@@ -180,7 +212,10 @@ class _FieldLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),
-      child: Text(text, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+      child: Text(
+        text,
+        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+      ),
     );
   }
 }
@@ -194,9 +229,23 @@ class _TypeToggle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Expanded(child: _ToggleButton(label: 'Lost', value: 'lost', selected: selected, onChanged: onChanged)),
+        Expanded(
+          child: _ToggleButton(
+            label: 'Lost',
+            value: 'lost',
+            selected: selected,
+            onChanged: onChanged,
+          ),
+        ),
         const SizedBox(width: 10),
-        Expanded(child: _ToggleButton(label: 'Found', value: 'found', selected: selected, onChanged: onChanged)),
+        Expanded(
+          child: _ToggleButton(
+            label: 'Found',
+            value: 'found',
+            selected: selected,
+            onChanged: onChanged,
+          ),
+        ),
       ],
     );
   }
@@ -225,7 +274,7 @@ class _ToggleButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 14),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFF1F3A5F) : Colors.white,
+          color: isSelected ? AppColors.primary : Colors.white,
           borderRadius: BorderRadius.circular(14),
         ),
         child: Text(
@@ -257,7 +306,10 @@ class _ImagePickerBox extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Colors.grey.shade300, style: BorderStyle.solid),
+          border: Border.all(
+            color: Colors.grey.shade300,
+            style: BorderStyle.solid,
+          ),
         ),
         clipBehavior: Clip.antiAlias,
         child: image != null
@@ -265,9 +317,16 @@ class _ImagePickerBox extends StatelessWidget {
             : Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.add_a_photo_outlined, color: Colors.grey.shade500, size: 32),
+                  Icon(
+                    Icons.add_a_photo_outlined,
+                    color: Colors.grey.shade500,
+                    size: 32,
+                  ),
                   const SizedBox(height: 8),
-                  Text('Add a photo (optional)', style: TextStyle(color: Colors.grey.shade500)),
+                  Text(
+                    'Add a photo (optional)',
+                    style: TextStyle(color: Colors.grey.shade500),
+                  ),
                 ],
               ),
       ),

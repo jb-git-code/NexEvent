@@ -62,10 +62,11 @@ class _ChannelsSectionState extends State<ChannelsSection> {
   @override
   void initState() {
     super.initState();
-    _userFuture =
-        FirebaseFirestore.instance.collection('users').doc(widget.uid).get();
-    _channelsFuture =
-        FirebaseFirestore.instance.collection('channels').get();
+    _userFuture = FirebaseFirestore.instance
+        .collection('users')
+        .doc(widget.uid)
+        .get();
+    _channelsFuture = FirebaseFirestore.instance.collection('channels').get();
 
     _searchFocus.addListener(() => setState(() {})); // repaint border on focus
   }
@@ -94,10 +95,12 @@ class _ChannelsSectionState extends State<ChannelsSection> {
   Future<void> _joinChannel(String channelId) async {
     setState(() => _justJoined.add(channelId));
 
-    final userRef =
-        FirebaseFirestore.instance.collection('users').doc(widget.uid);
-    final channelRef =
-        FirebaseFirestore.instance.collection('channels').doc(channelId);
+    final userRef = FirebaseFirestore.instance
+        .collection('users')
+        .doc(widget.uid);
+    final channelRef = FirebaseFirestore.instance
+        .collection('channels')
+        .doc(channelId);
 
     await Future.wait([
       userRef.update({
@@ -120,8 +123,7 @@ class _ChannelsSectionState extends State<ChannelsSection> {
             if (!userSnap.hasData) return _loadingSpinner();
 
             final userData = userSnap.data!.data() as Map<String, dynamic>?;
-            final joined =
-                List<String>.from(userData?['joinedChannels'] ?? []);
+            final joined = List<String>.from(userData?['joinedChannels'] ?? []);
             final joinedSet = {...joined, ..._justJoined};
 
             return FutureBuilder<QuerySnapshot>(
@@ -129,19 +131,24 @@ class _ChannelsSectionState extends State<ChannelsSection> {
               builder: (context, chSnap) {
                 if (!chSnap.hasData) return _loadingSpinner();
 
-                final all =
-                    chSnap.data!.docs.map(ChannelModel.fromDoc).toList();
+                final all = chSnap.data!.docs
+                    .map(ChannelModel.fromDoc)
+                    .toList();
 
                 final isSearching = _query.isNotEmpty;
                 final results = isSearching
                     ? all
-                        .where((c) =>
-                            c.name.toLowerCase().contains(_query.toLowerCase()))
-                        .toList()
+                          .where(
+                            (c) => c.name.toLowerCase().contains(
+                              _query.toLowerCase(),
+                            ),
+                          )
+                          .toList()
                     : <ChannelModel>[];
 
-                final yourChannels =
-                    all.where((c) => joinedSet.contains(c.id)).toList();
+                final yourChannels = all
+                    .where((c) => joinedSet.contains(c.id))
+                    .toList();
                 final suggestions = all
                     .where((c) => !joinedSet.contains(c.id))
                     .take(5)
@@ -331,8 +338,10 @@ class _ChannelsSectionState extends State<ChannelsSection> {
               GestureDetector(
                 onTap: isJoined ? null : () => _joinChannel(c.id),
                 child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 7,
+                  ),
                   decoration: BoxDecoration(
                     color: isJoined ? Colors.white : color,
                     borderRadius: BorderRadius.circular(10),
@@ -485,10 +494,10 @@ class _ChannelsSectionState extends State<ChannelsSection> {
   Color _channelColor(String id) {
     const palette = [
       AppColors.primary,
-      AppColors.accentGreen,
-      AppColors.accentPurple,
-      AppColors.accentOrange,
-      AppColors.accentPink,
+      AppColors.accentDeep,
+      AppColors.accentMid,
+      AppColors.accentSoft,
+      AppColors.accentPale,
     ];
     return palette[id.hashCode.abs() % palette.length];
   }
