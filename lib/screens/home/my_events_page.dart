@@ -405,31 +405,20 @@ class _TicketFuture extends ConsumerWidget {
                           ),
                         ),
 
-                        // Tear-line
-                        SizedBox(
-                          width: 1,
-                          child: CustomPaint(
-                            size: const Size(1, double.infinity),
-                            painter: _DashedLinePainter(
-                              color: AppColors.border,
-                            ),
-                          ),
-                        ),
-
                         // QR stub
                         Stack(
                           children: [
-                            Positioned.fill(
-                              child: Opacity(
-                                opacity: 1,
+                            // Positioned.fill(
+                            //   child: Opacity(
+                            //     opacity: 1,
 
-                                child: SvgPicture.asset(
-                                  "assets/bg/blob-scene-haikei.svg",
+                            //     child: SvgPicture.asset(
+                            //       "assets/bg/blob-scene-haikei.svg",
 
-                                  fit: BoxFit.cover,
-                                ),
-                              ),
-                            ),
+                            //       fit: BoxFit.cover,
+                            //     ),
+                            //   ),
+                            // ),
                             SizedBox(
                               width: _stubWidth,
                               child: Column(
@@ -438,7 +427,7 @@ class _TicketFuture extends ConsumerWidget {
                                   Icon(
                                     LucideIcons.qrCode,
                                     size: 22,
-                                    color: Colors.white,
+                                    color: AppColors.navBg,
                                   ),
                                   const SizedBox(height: 6),
                                   Text(
@@ -447,9 +436,9 @@ class _TicketFuture extends ConsumerWidget {
                                     style: _Text.caption.copyWith(
                                       fontSize: 10,
                                       height: 1.2,
-                                      color: Colors.white,
+                                      color: AppColors.navBg,
                                     ),
-                                  ),
+                                  ),  
                                 ],
                               ),
                             ),

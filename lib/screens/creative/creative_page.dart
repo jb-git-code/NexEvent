@@ -2,7 +2,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:nexevent/screens/creative/creative_post.dart';
 import 'package:nexevent/ui/app_colors.dart';
 import 'package:nexevent/ui/app_theme.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -67,25 +66,13 @@ class _CreativeFeedState extends ConsumerState<CreativeFeed> {
           );
         }
 
-        final docs = snapshot.data!.docs;
-        if (docs.isEmpty) {
-          return _stateMessage(Icons.auto_stories_outlined, "No posts yet");
-        }
-
-        final posts = <CreativePostModel>[];
-        for (final doc in docs) {
-          try {
-            posts.add(
-              CreativePostModel.fromMap(doc.data() as Map<String, dynamic>),
-            );
-          } catch (_) {
-            continue;
-          }
-        }
+        final posts = _parsePosts(snapshot.data!.docs);
         if (posts.isEmpty) {
           return _stateMessage(
             Icons.auto_stories_outlined,
-            "Couldn't load posts",
+            snapshot.data!.docs.isEmpty
+                ? "No posts yet"
+                : "Couldn't load posts",
           );
         }
 
@@ -111,36 +98,57 @@ class _CreativeFeedState extends ConsumerState<CreativeFeed> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: Row(
-                children: [
-                  Text(widget.sectionTitle, style: AppTextStyles.h2),
-                  const Spacer(),
-                  if (widget.limit != null && posts.length > widget.limit!)
-                    GestureDetector(
-                      onTap: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const CreativeCornerPage(),
-                        ),
-                      ),
-                      child: Text(
-                        'See all',
-                        style: AppTextStyles.caption.copyWith(
-                          color: AppColors.primary,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                ],
-              ),
+            _embeddedHeader(
+              context,
+              showSeeAll: posts.length > (widget.limit ?? 0),
             ),
             const SizedBox(height: 12),
             list,
           ],
         );
       },
+    );
+  }
+
+  /// Turns raw Firestore docs into models, silently skipping any that
+  /// fail to parse (matches the original behavior).
+  List<CreativePostModel> _parsePosts(List<QueryDocumentSnapshot> docs) {
+    final posts = <CreativePostModel>[];
+    for (final doc in docs) {
+      try {
+        posts.add(
+          CreativePostModel.fromMap(doc.data() as Map<String, dynamic>),
+        );
+      } catch (_) {
+        // skip malformed docs
+      }
+    }
+    return posts;
+  }
+
+  Widget _embeddedHeader(BuildContext context, {required bool showSeeAll}) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      child: Row(
+        children: [
+          Text(widget.sectionTitle, style: AppTextStyles.h2),
+          const Spacer(),
+          if (showSeeAll)
+            GestureDetector(
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const CreativeCornerPage()),
+              ),
+              child: Text(
+                'See all',
+                style: AppTextStyles.caption.copyWith(
+                  color: AppColors.primary,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 
@@ -176,24 +184,11 @@ class CreativeCornerPage extends StatelessWidget {
         foregroundColor: AppColors.text,
       ),
       body: const CreativeFeed(),
-      // floatingActionButton: TextButton.icon(
-      //   style: ButtonStyle(
-      //     backgroundColor: WidgetStatePropertyAll(AppColors.accentGreen),
-      //     foregroundColor: WidgetStatePropertyAll(AppColors.card),
-      //   ),
-      //   onPressed: () {
-      //     Navigator.push(
-      //       context,
-      //       MaterialPageRoute(builder: (context) => CreativePost()),
-      //     );
-      //   },
-      //   label: Text('create'),
-      //   icon: Icon(Icons.create),
-      // ),
     );
   }
 }
 
+/// Picks the right themed card for a post's content type.
 class CreativePostCard extends StatelessWidget {
   final CreativePostModel post;
   const CreativePostCard({super.key, required this.post});
@@ -213,15 +208,22 @@ class CreativePostCard extends StatelessWidget {
   }
 }
 
+// ─────────────────────────────────────────────────────────────────────────
+// Shared building blocks used by every card type below.
+// ─────────────────────────────────────────────────────────────────────────
+
+/// Card shell: rounded, bordered, shadowed container that opens the
+/// detail page on tap. More horizontal margin now for extra breathing
+/// room off the screen edges.
 Widget _cardWrapper({required Widget child, required VoidCallback onTap}) {
   return GestureDetector(
     onTap: onTap,
     child: Container(
-      margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.border, width: 1),
+        // border: Border.all(color: AppColors.border, width: 1),
         boxShadow: [
           BoxShadow(
             color: AppColors.text.withOpacity(0.04),
@@ -282,6 +284,54 @@ Widget _descText(String text, int maxLines) {
   );
 }
 
+void _navigateToDetail(
+  BuildContext context,
+  CreativePostModel post,
+  String contentType,
+) {
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (_) => CreativeDetailPage(post: post, contentType: contentType),
+    ),
+  );
+}
+
+/// Shared skeleton for "article" and "gallery" cards: full-width cover,
+/// then a 16px-padded column of title/description/footer. This is the
+/// exact structure both cards used to duplicate — only the cover height,
+/// description length, and footer widget differ between them.
+Widget _standardPostCard({
+  required BuildContext context,
+  required CreativePostModel post,
+  required String contentType,
+  required int descLines,
+  required Widget footer,
+}) {
+  return _cardWrapper(
+    onTap: () => _navigateToDetail(context, post, contentType),
+    child: Column(
+      children: [
+        _networkImage(post.coverImage, height: 170),
+        Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _titleText(post.title),
+              const SizedBox(height: 6),
+              _descText(post.description, descLines),
+              const SizedBox(height: 14),
+              footer,
+              const SizedBox(height: 4),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
 Future<void> _openArticlePdf(
   BuildContext context,
   CreativePostModel post,
@@ -307,6 +357,10 @@ Future<void> _openArticlePdf(
   }
 }
 
+// ─────────────────────────────────────────────────────────────────────────
+// The three card types — now just "what makes me different".
+// ─────────────────────────────────────────────────────────────────────────
+
 class _WritingCard extends StatelessWidget {
   final CreativePostModel post;
   const _WritingCard(this.post);
@@ -314,15 +368,9 @@ class _WritingCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _cardWrapper(
-      onTap: () => Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) =>
-              CreativeDetailPage(post: post, contentType: 'writing'),
-        ),
-      ),
+      onTap: () => _navigateToDetail(context, post, 'writing'),
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(8),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -350,46 +398,25 @@ class _ArticleCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return _cardWrapper(
-      onTap: () => Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) =>
-              CreativeDetailPage(post: post, contentType: 'article'),
-        ),
-      ),
-      child: Column(
+    return _standardPostCard(
+      context: context,
+      post: post,
+      contentType: 'article',
+      descLines: 3,
+      footer: Row(
         children: [
-          _networkImage(post.coverImage, height: 170),
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _titleText(post.title),
-                const SizedBox(height: 6),
-                _descText(post.description, 3),
-                const SizedBox(height: 14),
-                Row(
-                  children: [
-                    Expanded(
-                      child: FilledButton.icon(
-                        style: FilledButton.styleFrom(
-                          backgroundColor: AppColors.primary,
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                        ),
-                        onPressed: () => _openArticlePdf(context, post),
-                        icon: const Icon(Icons.picture_as_pdf, size: 18),
-                        label: const Text("Read Article"),
-                      ),
-                    ),
-                  ],
+          Expanded(
+            child: FilledButton.icon(
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.primary,
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
                 ),
-                const SizedBox(height: 4),
-              ],
+              ),
+              onPressed: () => _openArticlePdf(context, post),
+              icon: const Icon(Icons.picture_as_pdf, size: 18),
+              label: const Text("Read Article"),
             ),
           ),
         ],
@@ -404,60 +431,37 @@ class _GalleryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return _cardWrapper(
-      onTap: () => Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) =>
-              CreativeDetailPage(post: post, contentType: 'imageGallery'),
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _networkImage(post.coverImage, height: 170),
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _titleText(post.title),
-                const SizedBox(height: 6),
-                _descText(post.description, 2),
-                const SizedBox(height: 14),
-                if (post.mediaUrls.isNotEmpty)
-                  SizedBox(
-                    height: 90,
-                    child: ListView.builder(
-                      scrollDirection: Axis.horizontal,
-                      itemCount: post.mediaUrls.length,
-                      itemBuilder: (context, index) {
-                        return Padding(
-                          padding: const EdgeInsets.only(right: 8),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(12),
-                            child: CachedNetworkImage(
-                              fit: BoxFit.cover,
-                              width: 90,
-                              height: 90,
-                              imageUrl: post.mediaUrls[index],
-                              placeholder: (context, _) => Container(
-                                color: AppColors.card,
-                                width: 90,
-                                height: 90,
-                              ),
-                            ),
-                          ),
-                        );
-                      },
+    return _standardPostCard(
+      context: context,
+      post: post,
+      contentType: 'imageGallery',
+      descLines: 2,
+      footer: post.mediaUrls.isEmpty
+          ? const SizedBox.shrink()
+          : SizedBox(
+              height: 90,
+              child: ListView.builder(
+                scrollDirection: Axis.horizontal,
+                itemCount: post.mediaUrls.length,
+                itemBuilder: (context, index) => Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: CachedNetworkImage(
+                      fit: BoxFit.cover,
+                      width: 90,
+                      height: 90,
+                      imageUrl: post.mediaUrls[index],
+                      placeholder: (context, _) => Container(
+                        color: AppColors.card,
+                        width: 90,
+                        height: 90,
+                      ),
                     ),
                   ),
-                const SizedBox(height: 4),
-              ],
+                ),
+              ),
             ),
-          ),
-        ],
-      ),
     );
   }
 }

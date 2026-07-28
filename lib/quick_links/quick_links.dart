@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 class QuickLink {
   final String title;
   final String link;
@@ -28,7 +29,6 @@ class QuickLinksPage extends StatelessWidget {
   const QuickLinksPage({super.key});
 
   static const List<QuickLink> _emergencyContacts = [
-    QuickLink(title: 'QRT', link: 'tel:1234567890'),
     QuickLink(title: 'Ambulance', link: 'tel:102'),
   ];
 
@@ -117,7 +117,6 @@ class QuickLinksPage extends StatelessWidget {
     );
   }
 }
-
 
 class _SectionHeading extends StatelessWidget {
   final String text;
