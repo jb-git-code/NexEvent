@@ -204,14 +204,10 @@ class _Header extends StatelessWidget {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    // TODO: "Senti" counter goes here once you confirm the
-                    // field name — same style as memberCount above.
+                
                   ],
                 ),
               ),
-              // TODO: "ICC" affiliation badge goes here once you confirm
-              // where it's stored (own field on channel doc, or a
-              // separate `organizations` collection referenced by id).
             ],
           ),
         ),
@@ -325,9 +321,7 @@ class _AboutTab extends StatelessWidget {
             );
           },
         ),
-        // TODO: Photo Album section goes here once you confirm where
-        // photo URLs are stored (e.g. a `photos: List<String>` field,
-        // or a `channels/{id}/photos` subcollection).
+   
       ],
     );
   }
@@ -389,10 +383,6 @@ class _AnnouncementCard extends StatelessWidget {
     return '${date.day}/${date.month}/${date.year}';
   }
 }
-
-/// ---------------------------------------------------------------------
-/// PEOPLE TAB — users whose joinedChannels contains this channelId
-/// ---------------------------------------------------------------------
 class _PeopleTab extends StatelessWidget {
   final String channelId;
   const _PeopleTab({required this.channelId});
@@ -457,10 +447,6 @@ class _eventsTab extends StatelessWidget {
     return Center(child: Text('No events found'));
   }
 }
-
-/// ---------------------------------------------------------------------
-/// BOTTOM BAR — share + join/leave
-/// ---------------------------------------------------------------------
 class _BottomBar extends StatelessWidget {
   final bool isJoined;
   final bool isLoading;
@@ -489,7 +475,6 @@ class _BottomBar extends StatelessWidget {
               child: IconButton(
                 icon: const Icon(Icons.share, color: Colors.white, size: 20),
                 onPressed: () {
-                  // TODO: hook up share (e.g. share_plus package)
                 },
               ),
             ),

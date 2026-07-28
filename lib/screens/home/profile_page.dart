@@ -74,7 +74,6 @@ class _ProfilePageState extends ConsumerState<ProfilePage>
                         ],
                       ),
                       SizedBox(
-                        // TabBarView needs a bounded height inside a ListView
                         height: MediaQuery.of(context).size.height * 0.55,
                         child: TabBarView(
                           controller: _tabController,

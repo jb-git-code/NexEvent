@@ -22,10 +22,6 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      // All colors, typography, and spacing come from lib/theme/.
-      // Once dark mode is ready: add AppTheme.dark, wire `darkTheme:`
-      // here, and set `themeMode:` — no page code needs to change,
-      // since pages read AppColors.of(context) / AppTextStyles.of(context).
       theme: ThemeData(
         useMaterial3: true,
 

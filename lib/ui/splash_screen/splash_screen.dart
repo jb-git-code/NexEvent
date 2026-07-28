@@ -16,9 +16,9 @@ class _SplashScreenState extends State<SplashScreen>
   late final Animation<double> _fade;
 
   static const _logoAssetPath =
-      'assets/images/app_logo2.png'; // TODO: swap in real path
+      'assets/images/app_logo2.png'; 
   static const _appName =
-      'Campus IIITBH'; // TODO: confirm this is the right name
+      'Campus IIITBH'; 
 
   @override
   void initState() {
@@ -34,7 +34,6 @@ class _SplashScreenState extends State<SplashScreen>
 
   Future<void> _navigateNext() async {
     print('enter navigate next');
-    // Small delay so the fade-in is actually visible before we leave.
     await Future.delayed(const Duration(milliseconds: 1600));
     if (!mounted) return;
     Navigator.of(

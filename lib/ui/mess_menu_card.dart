@@ -2,10 +2,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:nexevent/ui/app_theme.dart';
 
-/// ---------------------------------------------------------------------
-/// DATA MODEL — maps to messMenu/{day} docs, e.g.:
-/// messMenu/monday { breakfast: {time, items[]}, lunch: {...}, ... }
-/// ---------------------------------------------------------------------
 class MealInfo {
   final String time;
   final List<String> items;

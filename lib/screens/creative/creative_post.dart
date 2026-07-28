@@ -31,7 +31,7 @@ class _CreativePostState extends ConsumerState<CreativePost> {
   String img = "";
 
   bool isPublishing = false;
-  bool isUploadingCover = false; // drives the loader shown on the cover box
+  bool isUploadingCover = false; 
 
   List<XFile> images = [];
 
@@ -57,7 +57,7 @@ class _CreativePostState extends ConsumerState<CreativePost> {
 
     if (imageFile == null) return;
 
-    setState(() => isUploadingCover = true); // show loader while uploading
+    setState(() => isUploadingCover = true); 
 
     String imageUrl = await StorageService().uploadPoster(
       imageFile!,
@@ -225,10 +225,6 @@ class _CreativePostState extends ConsumerState<CreativePost> {
 
     final user = ref.read(currentUserProvider);
 
-    // cover optional
-
-    // firestore
-
     await FirebaseFirestore.instance
         .collection("creative_posts")
         .doc(pidGlobal)
@@ -248,7 +244,7 @@ class _CreativePostState extends ConsumerState<CreativePost> {
             authorName: user.name,
             channelId: selectedChannel!,
             channelName:
-                selectedChannel!, //abhi channel name nahi daal rahe hai
+                selectedChannel!, 
           ).toMap(),
         );
 
@@ -257,7 +253,6 @@ class _CreativePostState extends ConsumerState<CreativePost> {
   }
 
   Future<void> publishPost() async {
-    // Validates the Form (title field) before anything else runs
     final isFormValid = _formKey.currentState?.validate() ?? true;
     if (!isFormValid) return;
 
@@ -300,8 +295,6 @@ class _CreativePostState extends ConsumerState<CreativePost> {
     description.dispose();
     super.dispose();
   }
-
-  // ---------- UI helpers (styling only) ----------
 
   Widget _sectionLabel(String text) {
     return Padding(
@@ -670,8 +663,6 @@ class _CreativePostState extends ConsumerState<CreativePost> {
                 _sectionLabel("CHANNEL"),
                 _channelDropdown(),
                 const SizedBox(height: 28),
-
-                // Type-specific fields
                 if (selectedType == 'writing')
                   _writingFields()
                 else if (selectedType == 'article')

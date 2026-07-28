@@ -14,9 +14,6 @@ class AllAnnouncements extends ConsumerStatefulWidget {
 }
 
 class _AllAnnouncementsState extends ConsumerState<AllAnnouncements> {
-  // ---------------------------------------------------------------------
-  // ACTIONS
-  // ---------------------------------------------------------------------
 
   Future<void> _confirmDelete(String docId) async {
     final confirmed = await showDialog<bool>(
@@ -59,8 +56,6 @@ class _AllAnnouncementsState extends ConsumerState<AllAnnouncements> {
         .update({'isPinned': !currentState});
   }
 
-  // Kept for whenever you want to wire the heart icon up to actual
-  // like/unlike behaviour — not called anywhere right now.
   Future<void> _likeAnnouncement(String announcementId, String uid) async {
     final ref = FirebaseFirestore.instance
         .collection('announcements')
@@ -131,10 +126,6 @@ class _AllAnnouncementsState extends ConsumerState<AllAnnouncements> {
     );
   }
 }
-
-/// ---------------------------------------------------------------------
-/// EMPTY STATE
-/// ---------------------------------------------------------------------
 class _EmptyState extends StatelessWidget {
   const _EmptyState();
 

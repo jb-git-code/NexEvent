@@ -1,23 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:nexevent/ui/app_colors.dart';
-
-/// NexEvent — Text styles
-/// Single source of truth for typography. Sizes/weights match what's
-/// already used across Dashboard, Feed, Explore, Communities, Tickets.
-///
-/// Usage: `Text('Feed', style: AppTextStyles.h1)`
-/// (If you want it to match the private `_Text` name used in some
-/// existing widgets, just add: `typedef _Text = AppTextStyles;`
-/// at the top of that file.)
 class AppTextStyles {
   AppTextStyles._();
 
   static const _font = GoogleFonts.quicksand;
 
-  // set a fontFamily here if you use a custom one
-
-  // Screen-level titles — "Feed", "Explore", "Insti Feed"
   static const h1 = TextStyle(
     fontSize: 28,
     fontWeight: FontWeight.w400,

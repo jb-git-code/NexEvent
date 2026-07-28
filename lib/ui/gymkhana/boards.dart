@@ -5,12 +5,6 @@ import 'package:nexevent/ui/comm.dart'
     show ChannelModel, CommunityRepository, iconFor;
 import 'package:nexevent/ui/gymkhana/boards_config.dart';
 
-/// ---------------------------------------------------------------------
-/// One generic page for every board — pass a different `board` string
-/// (e.g. "cultural", "tech", "sports", "academic") and it queries +
-/// renders the matching channels, with the banner/label pulled from
-/// board_config.dart. Nothing here is hardcoded per board.
-/// ---------------------------------------------------------------------
 class BoardPage extends StatefulWidget {
   final String board;
   const BoardPage({super.key, required this.board});
@@ -92,10 +86,6 @@ class _BoardPageState extends State<BoardPage> {
     );
   }
 }
-
-/// ---------------------------------------------------------------------
-/// BANNER — board image + back button + search + label + auto tagline
-/// ---------------------------------------------------------------------
 class _BoardBanner extends StatelessWidget {
   final BoardConfig config;
   final TextEditingController controller;
@@ -116,7 +106,7 @@ class _BoardBanner extends StatelessWidget {
       ),
       child: Container(
         height: 300,
-        color: const Color(0xFF14202E), // fallback while/if image fails
+        color: const Color(0xFF14202E), 
         child: Stack(
           fit: StackFit.expand,
           children: [
@@ -175,8 +165,6 @@ class _BoardBanner extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    // Auto-generated for now — swap for a real per-board
-                    // tagline whenever you're ready, see board_config.dart
                     'Discover ${config.label} clubs',
                     style: const TextStyle(color: Colors.white70, fontSize: 16),
                   ),
@@ -190,10 +178,6 @@ class _BoardBanner extends StatelessWidget {
   }
 }
 
-/// ---------------------------------------------------------------------
-/// FLAT ROW TILE — icon/logo, name, type, member count ("senti")
-/// Public so any other list-style page can reuse it too.
-/// ---------------------------------------------------------------------
 class ClubTile extends StatelessWidget {
   final ChannelModel channel;
   const ClubTile({super.key, required this.channel});
@@ -242,9 +226,6 @@ class ClubTile extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 2),
-                  // Per your call: this comes straight from the channel
-                  // doc's `type` field (e.g. "Music Club"), not the
-                  // broad `board` category.
                   Text(
                     channel.type,
                     maxLines: 1,

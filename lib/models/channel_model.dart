@@ -46,4 +46,6 @@ class ChannelModel {
       createdAt: (map["createdAt"] as Timestamp).toDate(),
     );
   }
+
+  
 }

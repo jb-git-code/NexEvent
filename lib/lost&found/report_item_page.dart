@@ -1,9 +1,9 @@
 import 'dart:io';
-
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:nexevent/models/lost&found_model.dart';
 import 'package:nexevent/ui/app_colors.dart';
 
 import 'lost_found_page.dart';
@@ -65,7 +65,7 @@ class _ReportItemPageState extends State<ReportItemPage> {
       }
 
       final item = LostFoundItem(
-        id: '', // ignored by toMap/add
+        id: '', 
         type: _type,
         title: _titleController.text.trim(),
         description: _descriptionController.text.trim(),

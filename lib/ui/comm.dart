@@ -8,23 +8,20 @@ import 'package:nexevent/ui/blogs/blog_detail_page.dart';
 import 'package:nexevent/ui/blogs/create_blogs.dart';
 import 'package:nexevent/ui/clubs/channel_detail_page.dart';
 
-/// ---------------------------------------------------------------------
-/// DATA MODELS — mapped to your existing Firestore schema
-/// ---------------------------------------------------------------------
 
 class ChannelModel {
   final String channelId;
   final String name;
   final String description;
-  final String icon; // e.g. "sports_soccer" -> maps to a Material icon
+  final String icon; 
   final bool isMandatory;
   final int memberCount;
-  final String type; // raw firestore value, currently always "community"
+  final String type;
   final String
-  board; // new field — e.g. "cultural", "tech", "sports", "academic", "official"
+  board; 
   final DateTime? createdAt;
-  final String? bannerUrl; // new field — add to channel doc in Firestore
-  final String? logoUrl; // new field — add to channel doc in Firestore
+  final String? bannerUrl; 
+  final String? logoUrl; 
 
   const ChannelModel({
     required this.channelId,
@@ -57,7 +54,6 @@ class ChannelModel {
     );
   }
 
-  /// Display label for the board, e.g. "cultural" -> "Cultural".
   String get category => board.isEmpty
       ? 'Other'
       : '${board[0].toUpperCase()}${board.substring(1)}';
@@ -98,9 +94,6 @@ class AnnouncementModel {
   }
 }
 
-/// Board values used across the app. Keep this in sync with whatever
-/// values you actually write into the `board` field on channel docs
-/// (lowercase, e.g. "cultural", "tech", "sports", "academic", "official").
 const List<String> categoryFilters = [
   'All',
   'Official',
@@ -124,11 +117,6 @@ const Map<String, IconData> _iconMap = {
 };
 
 IconData iconFor(String name) => _iconMap[name] ?? Icons.groups;
-
-/// ---------------------------------------------------------------------
-/// FIRESTORE ACCESS
-/// ---------------------------------------------------------------------
-
 class CommunityRepository {
   final _db = FirebaseFirestore.instance;
 
@@ -139,8 +127,6 @@ class CommunityRepository {
         .map((snap) => snap.docs.map(ChannelModel.fromDoc).toList());
   }
 
-  /// Channels belonging to a single board (e.g. "cultural", "tech").
-  /// Used by BoardPage — one generic query, works for any board value.
   Stream<List<ChannelModel>> channelsByBoardStream(String board) {
     return _db
         .collection('channels')
@@ -149,9 +135,6 @@ class CommunityRepository {
         .map((snap) => snap.docs.map(ChannelModel.fromDoc).toList());
   }
 
-  /// Channels matching a specific list of channelIds — used for "my
-  /// joined clubs" on the profile page. Firestore's whereIn caps at 30
-  /// values; fine for a personal joined-clubs list.
   Stream<List<ChannelModel>> channelsByIdsStream(List<String> channelIds) {
     if (channelIds.isEmpty) return Stream.value([]);
     return _db
@@ -161,13 +144,10 @@ class CommunityRepository {
         .map((snap) => snap.docs.map(ChannelModel.fromDoc).toList());
   }
 
-  /// users/{uid} doc stream — gives us joinedChannels + role in one go.
   Stream<DocumentSnapshot<Map<String, dynamic>>> userDocStream(String uid) {
     return _db.collection('users').doc(uid).snapshots();
   }
 
-  /// Latest announcement per channelId, batched with a single `whereIn`
-  /// query (Firestore allows up to 30 values per whereIn as of now).
   Future<Map<String, AnnouncementModel>> latestAnnouncementsFor(
     List<String> channelIds,
   ) async {
@@ -181,14 +161,11 @@ class CommunityRepository {
     final latestByChannel = <String, AnnouncementModel>{};
     for (final doc in snap.docs) {
       final a = AnnouncementModel.fromDoc(doc);
-      // docs already sorted newest-first, so first hit per channel wins
       latestByChannel.putIfAbsent(a.channelId, () => a);
     }
     return latestByChannel;
   }
 
-  /// Count of announcements posted today across a set of channels —
-  /// used as an "activity" proxy since there's no unread tracking yet.
   Future<int> todaysAnnouncementCount(List<String> channelIds) async {
     if (channelIds.isEmpty) return 0;
     final startOfDay = DateTime.now().let(
@@ -204,9 +181,6 @@ class CommunityRepository {
         .get();
     return snap.docs.length;
   }
-
-  /// Today's announcement count PER channel, across every channel (not
-  /// just joined ones) — used to rank "Trending Clubs".
   Future<Map<String, int>> todaysAnnouncementCountByChannel() async {
     final startOfDay = DateTime.now().let(
       (now) => DateTime(now.year, now.month, now.day),
@@ -231,11 +205,6 @@ class CommunityRepository {
 extension _Let<T> on T {
   R let<R>(R Function(T) f) => f(this);
 }
-
-/// ---------------------------------------------------------------------
-/// PAGE
-/// ---------------------------------------------------------------------
-
 class CommunityPage extends StatefulWidget {
   const CommunityPage({super.key});
 
@@ -377,8 +346,6 @@ class _CommunityBody extends StatelessWidget {
       return matchesSearch && matchesCategory && !c.isMandatory;
     }).toList();
 
-    // Which boards the user is already into, based on joined clubs —
-    // used to power the "Recommended" section below.
     final joinedBoards = allChannels
         .where((c) => joinedChannels.contains(c.channelId))
         .map((c) => c.board)
@@ -395,7 +362,6 @@ class _CommunityBody extends StatelessWidget {
         final todaysCountByChannel =
             activitySnap.data?.todaysCountByChannel ?? {};
 
-        // Trending: today's activity first, memberCount as tiebreak/fallback.
         final trending = List<ChannelModel>.from(allChannels)
           ..sort((a, b) {
             final countA = todaysCountByChannel[a.channelId] ?? 0;
@@ -404,10 +370,6 @@ class _CommunityBody extends StatelessWidget {
             return b.memberCount.compareTo(a.memberCount);
           });
         final trendingTop = trending.take(6).toList();
-
-        // Recommended: unjoined clubs sharing a board with something the
-        // user already joined; falls back to popular unjoined clubs if
-        // the user hasn't joined anything yet (or has no board overlap).
         final unjoined = allChannels
             .where((c) => !joinedChannels.contains(c.channelId))
             .toList();
@@ -498,115 +460,6 @@ class _ActivityData {
     required this.todaysCountByChannel,
   });
 }
-
-/// ---------------------------------------------------------------------
-/// WIDGETS
-/// ---------------------------------------------------------------------
-
-class _SearchBar extends StatelessWidget {
-  final TextEditingController controller;
-  final ValueChanged<String> onChanged;
-  const _SearchBar({required this.controller, required this.onChanged});
-
-  @override
-  Widget build(BuildContext context) {
-    return TextField(
-      controller: controller,
-      onChanged: onChanged,
-      decoration: InputDecoration(
-        hintText: 'Search channels',
-        prefixIcon: const Icon(Icons.search, color: Colors.grey),
-        filled: true,
-        fillColor: Colors.white,
-        contentPadding: const EdgeInsets.symmetric(vertical: 0),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide.none,
-        ),
-      ),
-    );
-  }
-}
-
-class _StatsStrip extends StatelessWidget {
-  final int joinedCount;
-  final int activeTodayCount;
-  const _StatsStrip({
-    required this.joinedCount,
-    required this.activeTodayCount,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Icon(Icons.groups, size: 16, color: AppColors.navBg),
-        const SizedBox(width: 6),
-        Text(
-          '$joinedCount channels joined',
-          style: TextStyle(
-            fontSize: 13,
-            color: AppColors.navBg,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        // const Spacer(),
-        // Icon(Icons.bolt, size: 16, color: AppColors.navBg),
-        // const SizedBox(width: 4),
-        // Text(
-        //   '$activeTodayCount new today',
-        //   style: TextStyle(
-        //     fontSize: 13,
-        //     color: AppColors.navBg,
-        //     fontWeight: FontWeight.w500,
-        //   ),
-        // ),
-      ],
-    );
-  }
-}
-
-class _CategoryChips extends StatelessWidget {
-  final String selected;
-  final ValueChanged<String> onSelected;
-  const _CategoryChips({required this.selected, required this.onSelected});
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: 36,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        itemCount: categoryFilters.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 8),
-        itemBuilder: (context, i) {
-          final category = categoryFilters[i];
-          final isSelected = category == selected;
-          return ChoiceChip(
-            label: Text(category),
-            selected: isSelected,
-            onSelected: (_) => onSelected(category),
-            selectedColor: const Color(0xFF1F3A5F),
-            labelStyle: TextStyle(
-              color: isSelected ? Colors.white : Colors.black87,
-              fontWeight: FontWeight.w500,
-            ),
-            backgroundColor: Colors.white,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(20),
-              side: BorderSide(color: Colors.grey.shade300),
-            ),
-          );
-        },
-      ),
-    );
-  }
-}
-
-/// ---------------------------------------------------------------------
-/// Horizontal scrolling row of small club cards — used by both the
-/// "Trending Clubs" and "Recommended For You" sections.
-/// ---------------------------------------------------------------------
 class _HorizontalClubRow extends StatelessWidget {
   final List<ChannelModel> channels;
   const _HorizontalClubRow({required this.channels});
@@ -719,173 +572,6 @@ class _SectionHeading extends StatelessWidget {
     );
   }
 }
-
-class _ChannelListCard extends StatelessWidget {
-  final List<ChannelModel> channels;
-  final Map<String, AnnouncementModel> latestByChannel;
-
-  const _ChannelListCard({
-    required this.channels,
-    required this.latestByChannel,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    if (channels.isEmpty) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 16),
-        child: Text(
-          'No channels found',
-          style: TextStyle(color: Colors.grey.shade600),
-        ),
-      );
-    }
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(16),
-      child: Container(
-        color: const Color(0xFFECECEC),
-        child: Column(
-          children: [
-            for (int i = 0; i < channels.length; i++) ...[
-              _ChannelTile(
-                channel: channels[i],
-                latestAnnouncement: latestByChannel[channels[i].channelId],
-              ),
-              if (i != channels.length - 1)
-                const Divider(height: 1, color: Color(0xFFDDDDDD)),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _ChannelTile extends StatelessWidget {
-  final ChannelModel channel;
-  final AnnouncementModel? latestAnnouncement;
-
-  const _ChannelTile({required this.channel, this.latestAnnouncement});
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: () {
-        Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (_) => ChannelDetailPage(channel: channel),
-          ),
-        );
-      },
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        child: Row(
-          children: [
-            CircleAvatar(
-              radius: 22,
-              backgroundColor: Colors.white,
-              child: Icon(
-                iconFor(channel.icon),
-                color: const Color(0xFF1F3A5F),
-              ),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Text(
-                        channel.name,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      if (channel.isMandatory) ...[
-                        const SizedBox(width: 6),
-                        const Icon(
-                          Icons.verified,
-                          size: 14,
-                          color: Color(0xFF1F3A5F),
-                        ),
-                      ],
-                    ],
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    latestAnnouncement != null
-                        ? '${latestAnnouncement!.title}: ${latestAnnouncement!.content}'
-                        : channel.description,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 8),
-            Icon(Icons.chevron_right, color: Colors.grey.shade500),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _CreateCommunityCta extends StatelessWidget {
-  final VoidCallback onTap;
-  const _CreateCommunityCta({required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(14),
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(vertical: 16),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(
-            color: const Color(0xFF1F3A5F),
-            style: BorderStyle.solid,
-          ),
-        ),
-        child: const Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.add_circle_outline, color: Color(0xFF1F3A5F)),
-            SizedBox(width: 8),
-            Text(
-              'Create a Community',
-              style: TextStyle(
-                color: Color(0xFF1F3A5F),
-                fontWeight: FontWeight.w600,
-                fontSize: 15,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// ---------------------------------------------------------------------
-/// BLOGS SECTION — now backed by real Firestore data.
-///
-/// Schema (matches what CreateBlogPage writes):
-///   blogs/{autoId}
-///   ├── title: string
-///   ├── description: string
-///   ├── imageUrl: string?
-///   ├── author: string
-///   ├── authorId: string
-///   └── createdAt: timestamp
-/// ---------------------------------------------------------------------
 
 class BlogPost {
   final String id;

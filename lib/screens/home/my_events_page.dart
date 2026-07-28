@@ -1,7 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexevent/models/registration_model.dart';
 import 'package:nexevent/providers/registration_provider.dart';
@@ -9,9 +8,7 @@ import 'package:nexevent/screens/home/user_registrations.dart';
 import 'package:nexevent/services/firestore_service.dart';
 import 'package:nexevent/ui/app_colors.dart';
 
-/// Small local text-style set so this screen doesn't depend on a
-/// separate typography file. Feel free to move these into AppColors'
-/// sibling file (e.g. app_text_styles.dart) later if more screens need them.
+
 class _Text {
   _Text._();
 
@@ -36,8 +33,6 @@ class _Text {
   );
 }
 
-/// Not part of the shared palette yet — add this to AppColors if other
-/// screens need a destructive/error color too.
 const _kError = Color(0xFFE5484D);
 
 class MyEventsPage extends ConsumerStatefulWidget {
@@ -48,8 +43,7 @@ class MyEventsPage extends ConsumerStatefulWidget {
 }
 
 class _MyEventsPageState extends ConsumerState<MyEventsPage> {
-  /// Picks the category accent color for a ticket. Falls back to primary
-  /// so every card still looks intentional even without a category tag.
+
   Color _categoryColor(String? category) {
     if (category == null) return AppColors.primary;
     return AppColors.categoryColors[category] ?? AppColors.primary;
@@ -71,7 +65,7 @@ class _MyEventsPageState extends ConsumerState<MyEventsPage> {
             return CustomScrollView(
               physics: const BouncingScrollPhysics(),
               slivers: [
-                // SliverToBoxAdapter(child: _buildHeader(docs.length)),
+             
                 if (isLoading || !snapshot.hasData)
                   const SliverFillRemaining(
                     hasScrollBody: false,
@@ -113,7 +107,6 @@ class _MyEventsPageState extends ConsumerState<MyEventsPage> {
     );
   }
 
-  // ── Empty state ─────────────────────────────────────────
   Widget _buildEmptyState() {
     return Center(
       child: Padding(
@@ -152,7 +145,6 @@ class _MyEventsPageState extends ConsumerState<MyEventsPage> {
     );
   }
 
-  // ── Cancel confirmation ─────────────────────────────────
   static void _confirmCancel(
     BuildContext context,
     String regId,
@@ -250,10 +242,6 @@ class _MyEventsPageState extends ConsumerState<MyEventsPage> {
   }
 }
 
-/// Ticket card for a user's registrations list.
-/// Redesigned to actually read as a "ticket" — accent rail, a torn/dashed
-/// divider with punch-hole notches, and a distinct QR stub on the right
-/// instead of a plain icon-button-in-a-row layout.
 class _TicketFuture extends ConsumerWidget {
   const _TicketFuture({
     required this.regData,
@@ -265,8 +253,6 @@ class _TicketFuture extends ConsumerWidget {
   final Color Function(String?) categoryColor;
   final void Function(BuildContext, String, String) onCancel;
 
-  // Matches the off-white scaffold background this card sits on —
-  // used to fake the punched-hole notches in the tear-line.
   static const _pageBg = Color(0xFFF8FAFC);
   static const _stubWidth = 68.0;
 
@@ -408,17 +394,6 @@ class _TicketFuture extends ConsumerWidget {
                         // QR stub
                         Stack(
                           children: [
-                            // Positioned.fill(
-                            //   child: Opacity(
-                            //     opacity: 1,
-
-                            //     child: SvgPicture.asset(
-                            //       "assets/bg/blob-scene-haikei.svg",
-
-                            //       fit: BoxFit.cover,
-                            //     ),
-                            //   ),
-                            // ),
                             SizedBox(
                               width: _stubWidth,
                               child: Column(
@@ -479,35 +454,6 @@ class _TicketFuture extends ConsumerWidget {
     );
   }
 
-  Widget _notch() {
-    return Container(
-      width: 14,
-      height: 14,
-      decoration: const BoxDecoration(color: _pageBg, shape: BoxShape.circle),
-    );
-  }
+ 
 }
 
-/// Simple vertical dashed line for the ticket tear-line.
-class _DashedLinePainter extends CustomPainter {
-  final Color color;
-  const _DashedLinePainter({required this.color});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = 1.4;
-    const dashHeight = 5.0;
-    const dashSpace = 4.0;
-    double y = 0;
-    while (y < size.height) {
-      canvas.drawLine(Offset(0, y), Offset(0, y + dashHeight), paint);
-      y += dashHeight + dashSpace;
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _DashedLinePainter oldDelegate) =>
-      oldDelegate.color != color;
-}

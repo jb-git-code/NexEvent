@@ -10,8 +10,6 @@ import 'package:nexevent/screens/home/event_detail_page.dart';
 import 'package:nexevent/services/firestore_service.dart';
 import 'package:nexevent/ui/app_colors.dart';
 
-/// Insti Feed — big poster-card feed screen (matches the reference design).
-/// Each card = full-bleed event poster → colored community strip → meta.
 class EventsPage extends ConsumerStatefulWidget {
   const EventsPage({super.key});
 
@@ -30,15 +28,15 @@ class _EventsPageState extends ConsumerState<EventsPage> {
   //change
 
   static const _bg = Colors.white;
-  static const _primary = _shade900; // headings, primary text
+  static const _primary = _shade900; 
   static const _muted =
-      _shade500; // subtitles, timestamps // bottom nav background
+      _shade500; 
 
   String _query = '';
 
   @override
   Widget build(BuildContext context) {
-    ref.watch(currentUserProvider); // kept for parity with EventsPage
+    ref.watch(currentUserProvider);
 
     return Scaffold(
       backgroundColor: _bg,
@@ -150,63 +148,6 @@ class _EventsPageState extends ConsumerState<EventsPage> {
     );
   }
 
-  Widget _titleBar() {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 20),
-      child: Center(
-        child: Row(
-          children: [
-            Row(
-              children: [
-                Text(
-                  'College ',
-                  style: GoogleFonts.storyScript(
-                    fontSize: 24,
-
-                    fontWeight: FontWeight.bold,
-
-                    color: Colors.black,
-                  ),
-                ),
-                Text(
-                  'Feed',
-                  style: GoogleFonts.storyScript(
-                    fontSize: 24,
-
-                    fontWeight: FontWeight.bold,
-
-                    color: Colors.black,
-                  ),
-                ),
-              ],
-            ),
-            Spacer(),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(24),
-              child: Image.asset(
-                'assets/images/app_logo2.png',
-                width: 40,
-                height: 40,
-                errorBuilder: (context, error, stackTrace) => Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFECECEC),
-                    borderRadius: BorderRadius.circular(24),
-                  ),
-                  child: const Icon(
-                    Icons.school,
-                    color: Color(0xFF1F3A5F),
-                    size: 40,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 
   Widget _searchBar() {
     return Padding(

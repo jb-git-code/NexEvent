@@ -6,16 +6,6 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
-/// ---------------------------------------------------------------------
-/// Writes to the `blogs` collection:
-///   blogs/{autoId}
-///   ├── title: string
-///   ├── description: string
-///   ├── imageUrl: string?
-///   ├── author: string     (from users/{uid}.name)
-///   ├── authorId: string
-///   └── createdAt: timestamp
-/// ---------------------------------------------------------------------
 class CreateBlogPage extends StatefulWidget {
   const CreateBlogPage({super.key});
 
@@ -56,8 +46,6 @@ class _CreateBlogPageState extends State<CreateBlogPage> {
 
     setState(() => _isSubmitting = true);
     try {
-      // Look up the display name from the users doc, same as elsewhere
-      // in the app (profile page, etc.) — falls back sensibly if missing.
       final userDoc = await FirebaseFirestore.instance.collection('users').doc(user.uid).get();
       final authorName = userDoc.data()?['name'] as String? ?? user.displayName ?? 'Anonymous';
 

@@ -9,21 +9,12 @@ import 'package:nexevent/models/creative_post_model.dart';
 import 'package:nexevent/providers/user_provider.dart';
 import 'package:nexevent/screens/creative/creative_detail_page.dart';
 
-/// Creative Corner — themed + embeddable.
-///
-/// `CreativeFeed` is the reusable widget: drop it straight inside the
-/// Explore page's ListView (set `embedded: true`, optionally `limit: 3`
-/// for a preview + "See all"). `CreativeCornerPage` is the full standalone
-/// screen it links out to.
+
 class CreativeFeed extends ConsumerStatefulWidget {
-  /// Cap how many posts to show. Null = show everything (full page use).
   final int? limit;
 
-  /// When true: no internal scrolling (shrinkWrap + no physics) so this
-  /// can sit inside another scrollable, e.g. the Explore page's ListView.
   final bool embedded;
 
-  /// Shown above the list when embedded, with a "See all" link.
   final String sectionTitle;
 
   const CreativeFeed({
@@ -40,7 +31,7 @@ class CreativeFeed extends ConsumerStatefulWidget {
 class _CreativeFeedState extends ConsumerState<CreativeFeed> {
   @override
   Widget build(BuildContext context) {
-    ref.watch(currentUserProvider); // kept for parity with original page
+    ref.watch(currentUserProvider); 
 
     return StreamBuilder<QuerySnapshot>(
       stream: FirebaseFirestore.instance
@@ -110,8 +101,6 @@ class _CreativeFeedState extends ConsumerState<CreativeFeed> {
     );
   }
 
-  /// Turns raw Firestore docs into models, silently skipping any that
-  /// fail to parse (matches the original behavior).
   List<CreativePostModel> _parsePosts(List<QueryDocumentSnapshot> docs) {
     final posts = <CreativePostModel>[];
     for (final doc in docs) {
@@ -120,7 +109,7 @@ class _CreativeFeedState extends ConsumerState<CreativeFeed> {
           CreativePostModel.fromMap(doc.data() as Map<String, dynamic>),
         );
       } catch (_) {
-        // skip malformed docs
+        
       }
     }
     return posts;
@@ -187,8 +176,6 @@ class CreativeCornerPage extends StatelessWidget {
     );
   }
 }
-
-/// Picks the right themed card for a post's content type.
 class CreativePostCard extends StatelessWidget {
   final CreativePostModel post;
   const CreativePostCard({super.key, required this.post});
@@ -208,13 +195,6 @@ class CreativePostCard extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────────────────────────────────
-// Shared building blocks used by every card type below.
-// ─────────────────────────────────────────────────────────────────────────
-
-/// Card shell: rounded, bordered, shadowed container that opens the
-/// detail page on tap. More horizontal margin now for extra breathing
-/// room off the screen edges.
 Widget _cardWrapper({required Widget child, required VoidCallback onTap}) {
   return GestureDetector(
     onTap: onTap,
@@ -223,7 +203,6 @@ Widget _cardWrapper({required Widget child, required VoidCallback onTap}) {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        // border: Border.all(color: AppColors.border, width: 1),
         boxShadow: [
           BoxShadow(
             color: AppColors.text.withOpacity(0.04),
@@ -297,10 +276,6 @@ void _navigateToDetail(
   );
 }
 
-/// Shared skeleton for "article" and "gallery" cards: full-width cover,
-/// then a 16px-padded column of title/description/footer. This is the
-/// exact structure both cards used to duplicate — only the cover height,
-/// description length, and footer widget differ between them.
 Widget _standardPostCard({
   required BuildContext context,
   required CreativePostModel post,
@@ -356,11 +331,6 @@ Future<void> _openArticlePdf(
     ).showSnackBar(const SnackBar(content: Text("Couldn't open the PDF")));
   }
 }
-
-// ─────────────────────────────────────────────────────────────────────────
-// The three card types — now just "what makes me different".
-// ─────────────────────────────────────────────────────────────────────────
-
 class _WritingCard extends StatelessWidget {
   final CreativePostModel post;
   const _WritingCard(this.post);

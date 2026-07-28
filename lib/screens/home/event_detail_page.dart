@@ -9,7 +9,6 @@ import 'package:nexevent/services/firestore_service.dart';
 import 'package:nexevent/services/notification_service.dart';
 import 'package:nexevent/ui/app_colors.dart';
 import 'package:uuid/uuid.dart';
-import 'package:nexevent/widgets/grid_background.dart';
 
 class EventDetailPage extends StatefulWidget {
   const EventDetailPage({
@@ -152,8 +151,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
         elevation: 0,
         scrolledUnderElevation: 0,
       ),
-      body: GridDotBackground(
-        child: isLoading
+      body:  isLoading
             ? const Center(child: CircularProgressIndicator(strokeWidth: 2.4))
             : SafeArea(
                 child: Column(
@@ -506,7 +504,6 @@ class _EventDetailPageState extends State<EventDetailPage> {
                   ],
                 ),
               ),
-      ),
     );
   }
 

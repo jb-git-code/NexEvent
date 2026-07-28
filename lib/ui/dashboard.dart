@@ -1,8 +1,6 @@
 import 'dart:ui';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexevent/lost&found/lost_found_page.dart';
@@ -28,18 +26,12 @@ class NexEventDashboardPoly extends ConsumerStatefulWidget {
 
 class _NexEventDashboardPolyState extends ConsumerState<NexEventDashboardPoly> {
   static const _text = Color(0xFF14151A);
-
-  //color shade
-
-  static const _shade900 = Color(0xFF0F2A1D); // darkest
+  static const _shade900 = Color(0xFF0F2A1D);
   static const _shade500 = Color(0xFF6B9071);
-
-  //change
-
   static const _bg = Colors.white;
-  static const _primary = _shade900; // headings, primary text
+  static const _primary = _shade900;
   static const _muted =
-      _shade500; // subtitles, timestamps // bottom nav background
+      _shade500; 
 
   @override
   Widget build(BuildContext context) {
@@ -155,11 +147,6 @@ class _NexEventDashboardPolyState extends ConsumerState<NexEventDashboardPoly> {
       },
       child: Container(
         decoration: BoxDecoration(
-          // gradient: const LinearGradient(
-          //   begin: Alignment.topLeft,
-          //   end: Alignment.bottomRight,
-          //   colors: [AppColors.primary],
-          // ),
           color: AppColors.primary,
           borderRadius: BorderRadius.circular(22),
         ),
@@ -167,19 +154,6 @@ class _NexEventDashboardPolyState extends ConsumerState<NexEventDashboardPoly> {
           borderRadius: BorderRadius.circular(22),
           child: Stack(
             children: [
-              // pattern layer — sits behind content
-              // Positioned.fill(
-              //   child: Opacity(
-              //     opacity: 1,
-
-              //     child: SvgPicture.asset(
-              //       "assets/bg/blob-scene-haikei.svg",
-
-              //       fit: BoxFit.cover,
-              //     ),
-              //   ),
-              // ),
-              // actual card content on top
               Padding(
                 padding: const EdgeInsets.all(20),
                 child: Row(

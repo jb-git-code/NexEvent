@@ -2,16 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:nexevent/ui/gymkhana/boards.dart';
 import 'package:nexevent/ui/gymkhana/boards_config.dart';
-
-/// ---------------------------------------------------------------------
-/// Explore page — page CONTENT only (no Scaffold/bottom nav, since your
-/// app already has a shared nav shell around it).
-///
-/// Grid cards come from `boardConfigs` (board_config.dart) — add a new
-/// entry there whenever a new board is introduced; nothing here needs
-/// to change.
-/// ---------------------------------------------------------------------
-
 class ExplorePage extends StatefulWidget {
   const ExplorePage({super.key});
 
@@ -74,8 +64,6 @@ class _ExplorePageState extends State<ExplorePage> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 24, 16, 24),
         children: [
-          // _SearchBar(controller: _searchController),
-          // const SizedBox(height: 28),
           const SizedBox(height: 20),
           GridView.builder(
             shrinkWrap: true,
@@ -91,35 +79,6 @@ class _ExplorePageState extends State<ExplorePage> {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _SearchBar extends StatelessWidget {
-  final TextEditingController controller;
-  const _SearchBar({required this.controller});
-
-  @override
-  Widget build(BuildContext context) {
-    return TextField(
-      controller: controller,
-      decoration: InputDecoration(
-        hintText: 'Search clubs, events, users...',
-        prefixIcon: const Icon(Icons.search, color: Colors.grey),
-        filled: true,
-        fillColor: Colors.white,
-        contentPadding: const EdgeInsets.symmetric(vertical: 0),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(28),
-          borderSide: const BorderSide(color: Color(0xFF14202E), width: 1.5),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(28),
-          borderSide: const BorderSide(color: Color(0xFF14202E), width: 1.5),
-        ),
-      ),
-      // TODO: wire this up to real search once you decide where results
-      // should go (its own results page? filters the grid below?).
     );
   }
 }

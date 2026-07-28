@@ -5,14 +5,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexevent/providers/registration_provider.dart';
 import 'package:nexevent/providers/user_provider.dart';
 import 'package:qr_flutter/qr_flutter.dart';
-import 'package:nexevent/widgets/grid_background.dart';
 
 class UserRegistrations extends ConsumerStatefulWidget {
   const UserRegistrations({super.key, required this.evId});
 
   final String evId;
-  // final Map<String, dynamic> map;
-  // This is the registrationId
 
   @override
   ConsumerState<UserRegistrations> createState() => _UserRegistrationsState();
@@ -21,7 +18,6 @@ class UserRegistrations extends ConsumerStatefulWidget {
 class _UserRegistrationsState extends ConsumerState<UserRegistrations> {
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
   }
 
@@ -47,8 +43,7 @@ class _UserRegistrationsState extends ConsumerState<UserRegistrations> {
         elevation: 0,
         scrolledUnderElevation: 0,
       ),
-      body: GridDotBackground(
-        child: SafeArea(
+      body:  SafeArea(
           child: Center(
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
@@ -119,10 +114,6 @@ class _UserRegistrationsState extends ConsumerState<UserRegistrations> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Container(
-                                  // padding: const EdgeInsets.symmetric(
-                                  //   horizontal: 12,
-                                  //   vertical: 6,
-                                  // ),
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(12),
                                   ),
@@ -351,7 +342,6 @@ class _UserRegistrationsState extends ConsumerState<UserRegistrations> {
             ),
           ),
         ),
-      ),
     );
   }
 }

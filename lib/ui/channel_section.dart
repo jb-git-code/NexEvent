@@ -5,13 +5,12 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexevent/ui/app_colors.dart';
 import 'package:nexevent/ui/app_theme.dart';
 
-/// Maps a channel's `channels/{id}` doc into a typed model.
 class ChannelModel {
-  final String id; // == channelId field / doc id
+  final String id; 
   final String name;
   final String description;
-  final String icon; // raw string from Firestore, e.g. "school"
-  final String type; // "official" | "student" | ...
+  final String icon; 
+  final String type; 
   final bool isMandatory;
   final int memberCount;
 
@@ -54,8 +53,6 @@ class _ChannelsSectionState extends State<ChannelsSection> {
   final _searchFocus = FocusNode();
   String _query = '';
   Timer? _debounce;
-
-  // Fetched ONCE and cached — typing in search no longer re-hits Firestore.
   late final Future<DocumentSnapshot> _userFuture;
   late final Future<QuerySnapshot> _channelsFuture;
 
@@ -68,7 +65,7 @@ class _ChannelsSectionState extends State<ChannelsSection> {
         .get();
     _channelsFuture = FirebaseFirestore.instance.collection('channels').get();
 
-    _searchFocus.addListener(() => setState(() {})); // repaint border on focus
+    _searchFocus.addListener(() => setState(() {})); 
   }
 
   @override
@@ -153,9 +150,6 @@ class _ChannelsSectionState extends State<ChannelsSection> {
                     .where((c) => !joinedSet.contains(c.id))
                     .take(5)
                     .toList();
-
-                // While searching, show ONLY search results — avoids the
-                // confusing "results + Your Channels + Suggested" pile-up.
                 if (isSearching) {
                   return _searchResults(results, joinedSet);
                 }
@@ -199,8 +193,6 @@ class _ChannelsSectionState extends State<ChannelsSection> {
       ),
     );
   }
-
-  // ── Search bar ──────────────────────────────────────────
   Widget _searchBar() {
     final focused = _searchFocus.hasFocus;
 
@@ -271,7 +263,6 @@ class _ChannelsSectionState extends State<ChannelsSection> {
     );
   }
 
-  // ── Search results ──────────────────────────────────────
   Widget _searchResults(List<ChannelModel> results, Set<String> joinedSet) {
     if (results.isEmpty) {
       return Padding(
@@ -489,8 +480,6 @@ class _ChannelsSectionState extends State<ChannelsSection> {
     );
   }
 
-  // Deterministic accent color per channel so the same channel always
-  // reads the same color across screens (Feed, Communities, here).
   Color _channelColor(String id) {
     const palette = [
       AppColors.primary,

@@ -1,10 +1,7 @@
-/// Central place for board display info — label + banner/card asset.
-/// Add a new entry here whenever a new board is introduced; both the
-/// Explore grid and every BoardPage banner read from this same list.
 class BoardConfig {
-  final String label; // e.g. "Cult", "Tech"
-  final String board; // Firestore value, e.g. "cultural", "tech"
-  final String assetPath; // local image asset
+  final String label;
+  final String board; 
+  final String assetPath; 
 
   const BoardConfig({
     required this.label,
@@ -13,8 +10,7 @@ class BoardConfig {
   });
 }
 
-// TODO: drop your images at these paths and register them in
-// pubspec.yaml under flutter: assets:
+
 const List<BoardConfig> boardConfigs = [
   BoardConfig(
     label: 'Cultural',
@@ -48,8 +44,6 @@ const List<BoardConfig> boardConfigs = [
   ),
 ];
 
-/// Looks up config for a board id, falling back to a generic entry
-/// (capitalized label, no image) if a new board hasn't been added above yet.
 BoardConfig boardConfigFor(String board) {
   return boardConfigs.firstWhere(
     (c) => c.board.toLowerCase() == board.toLowerCase(),
