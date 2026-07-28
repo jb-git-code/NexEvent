@@ -44,6 +44,7 @@ class _NexEventDashboardPolyState extends ConsumerState<NexEventDashboardPoly> {
   @override
   Widget build(BuildContext context) {
     final cu = ref.watch(currentUserProvider);
+    print('Current user = ${cu!.name}');
     return Scaffold(
       appBar: AppBar(backgroundColor: _bg, title: _topBar(ref)),
       backgroundColor: _bg,
@@ -170,7 +171,7 @@ class _NexEventDashboardPolyState extends ConsumerState<NexEventDashboardPoly> {
               // pattern layer — sits behind content
               // Positioned.fill(
               //   child: Opacity(
-              //     opacity: 1, 
+              //     opacity: 1,
 
               //     child: SvgPicture.asset(
               //       "assets/bg/blob-scene-haikei.svg",

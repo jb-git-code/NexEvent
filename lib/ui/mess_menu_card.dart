@@ -197,18 +197,8 @@ class _MealChip extends StatelessWidget {
     required this.onTap,
   });
 
-  static const _text = Color(0xFF14151A);
 
-  //color shade
-
-  static const _shade900 = Color(0xFF0F2A1D); // darkest
-  static const _shade500 = Color(0xFF6B9071);
-
-  //change
-
-  static const _bg = Colors.white;
-  static const _primary = _shade900; // headings, primary text
-  static const _muted = _shade500;
+  static const _primary =  Color(0xFF0F2A1D); // headings, primary text
 
   @override
   Widget build(BuildContext context) {
@@ -262,7 +252,7 @@ class _MenuCard extends StatelessWidget {
         children: [
           Container(
             width: double.infinity,
-            height: 150,
+            height: 160,
             padding: const EdgeInsets.all(16),
             color: Colors.white,
             child: isLoading

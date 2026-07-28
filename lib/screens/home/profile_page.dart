@@ -2,19 +2,21 @@ import 'package:barcode_widget/barcode_widget.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:nexevent/providers/user_provider.dart';
 import 'package:nexevent/screens/auth/login_screen.dart';
 import 'package:nexevent/ui/app_colors.dart';
 import 'package:nexevent/ui/comm.dart' show ChannelModel, CommunityRepository;
 import 'package:nexevent/ui/gymkhana/boards.dart';
 
-class ProfilePage extends StatefulWidget {
+class ProfilePage extends ConsumerStatefulWidget {
   const ProfilePage({super.key});
 
   @override
-  State<ProfilePage> createState() => _ProfilePageState();
+  ConsumerState<ProfilePage> createState() => _ProfilePageState();
 }
 
-class _ProfilePageState extends State<ProfilePage>
+class _ProfilePageState extends ConsumerState<ProfilePage>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   bool _notificationsEnabled = false;
@@ -33,16 +35,16 @@ class _ProfilePageState extends State<ProfilePage>
 
   @override
   Widget build(BuildContext context) {
-    final uid = FirebaseAuth.instance.currentUser?.uid;
+    final user = ref.watch(currentUserProvider);
 
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F5),
-      body: uid == null
+      body: user == null
           ? const Center(child: Text('Sign in to view your profile'))
           : StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
               stream: FirebaseFirestore.instance
                   .collection('users')
-                  .doc(uid)
+                  .doc(user.uid)
                   .snapshots(),
               builder: (context, snap) {
                 final data = snap.data?.data() ?? {};
