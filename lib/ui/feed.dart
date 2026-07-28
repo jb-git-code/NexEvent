@@ -31,7 +31,8 @@ class _EventsPageState extends ConsumerState<EventsPage> {
 
   static const _bg = Colors.white;
   static const _primary = _shade900; // headings, primary text
-  static const _muted =_shade500; // subtitles, timestamps // bottom nav background
+  static const _muted =
+      _shade500; // subtitles, timestamps // bottom nav background
 
   String _query = '';
 
@@ -320,7 +321,7 @@ class _EventsPageState extends ConsumerState<EventsPage> {
                       horizontal: 14,
                       vertical: 10,
                     ),
-                    color: _primary,
+                    color: AppColors.primary,
                     child: Row(
                       children: [
                         CircleAvatar(

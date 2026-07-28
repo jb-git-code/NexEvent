@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:nexevent/services/notification_service.dart';
 import 'package:nexevent/ui/comm.dart'
     show ChannelModel, AnnouncementModel, iconFor;
 
@@ -17,7 +18,7 @@ class _ChannelDetailPageState extends State<ChannelDetailPage> {
   bool _isJoining = false;
 
   Future<void> _toggleJoin(bool currentlyJoined) async {
-    final uid = FirebaseAuth.instance.currentUser?.uid;
+    final uid = await FirebaseAuth.instance.currentUser?.uid;
     if (uid == null) return;
     setState(() => _isJoining = true);
 
@@ -40,6 +41,15 @@ class _ChannelDetailPageState extends State<ChannelDetailPage> {
           tx.update(channelRef, {'memberCount': FieldValue.increment(1)});
         }
       });
+      if (currentlyJoined) {
+        await NotificationService().unsubscribeFromChannel(
+          widget.channel.channelId,
+        );
+      } else {
+        await NotificationService().subscribeToChannel(
+          widget.channel.channelId,
+        );
+      }
     } finally {
       if (mounted) setState(() => _isJoining = false);
     }

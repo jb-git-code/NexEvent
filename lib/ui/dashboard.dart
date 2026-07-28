@@ -44,42 +44,41 @@ class _NexEventDashboardPolyState extends ConsumerState<NexEventDashboardPoly> {
   @override
   Widget build(BuildContext context) {
     final cu = ref.watch(currentUserProvider);
-    print('Current user = ${cu!.name}');
-    return Scaffold(
-      appBar: AppBar(backgroundColor: _bg, title: _topBar(ref)),
-      backgroundColor: _bg,
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-          children: [
-            MessMenuCard(),
-            const SizedBox(height: 14),
-            _divider(),
-            const SizedBox(height: 24),
-            _passBanner(),
-            const SizedBox(height: 28),
-            _divider(),
-            const SizedBox(height: 16),
-            (cu == null)
-                ? Center(child: CircularProgressIndicator())
-                : (cu.role == 'admin')
-                ? _adminDashboard()
-                : const SizedBox(),
-            // const SizedBox(height: 24),
-            const Text(
-              'Services',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.w700,
-                color: _text,
+    return (cu == null)
+        ? Center(child: CircularProgressIndicator())
+        : Scaffold(
+            appBar: AppBar(backgroundColor: _bg, title: _topBar(ref)),
+            backgroundColor: _bg,
+            body: SafeArea(
+              child: ListView(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 12,
+                ),
+                children: [
+                  MessMenuCard(),
+                  const SizedBox(height: 14),
+                  _divider(),
+                  const SizedBox(height: 24),
+                  _passBanner(),
+                  const SizedBox(height: 28),
+                  _divider(),
+                  const SizedBox(height: 16),
+                  (cu.role == 'admin') ? _adminDashboard() : const SizedBox(),
+                  const Text(
+                    'Services',
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.w700,
+                      color: _text,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  _servicesGrid(),
+                ],
               ),
             ),
-            const SizedBox(height: 16),
-            _servicesGrid(),
-          ],
-        ),
-      ),
-    );
+          );
   }
 
   Widget _topBar(WidgetRef ref) {
