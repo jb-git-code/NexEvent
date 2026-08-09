@@ -2,8 +2,8 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:nexevent/ui/app_colors.dart';
-import 'package:nexevent/ui/app_theme.dart';
+import 'package:nexevent/ui/utils/app_colors.dart';
+import 'package:nexevent/ui/utils/app_theme.dart';
 
 class ChannelModel {
   final String id; 

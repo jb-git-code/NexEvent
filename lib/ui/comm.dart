@@ -3,7 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:nexevent/models/blog_model.dart';
-import 'package:nexevent/ui/app_colors.dart';
+import 'package:nexevent/ui/utils/app_colors.dart';
 import 'package:nexevent/ui/blogs/blog_detail_page.dart';
 import 'package:nexevent/ui/blogs/create_blogs.dart';
 import 'package:nexevent/ui/clubs/channel_detail_page.dart';

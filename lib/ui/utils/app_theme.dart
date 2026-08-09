@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:nexevent/ui/app_colors.dart';
+import 'package:nexevent/ui/utils/app_colors.dart';
 class AppTextStyles {
   AppTextStyles._();
 

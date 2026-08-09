@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nexevent/ui/app_colors.dart';
+import 'package:nexevent/ui/utils/app_colors.dart';
 import 'package:nexevent/ui/clubs/channel_detail_page.dart';
 import 'package:nexevent/ui/comm.dart'
     show ChannelModel, CommunityRepository, iconFor;

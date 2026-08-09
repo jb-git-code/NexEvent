@@ -8,7 +8,7 @@ import 'package:nexevent/models/event_model.dart';
 import 'package:nexevent/providers/user_provider.dart';
 import 'package:nexevent/screens/home/event_detail_page.dart';
 import 'package:nexevent/services/firestore_service.dart';
-import 'package:nexevent/ui/app_colors.dart';
+import 'package:nexevent/ui/utils/app_colors.dart';
 
 class EventsPage extends ConsumerStatefulWidget {
   const EventsPage({super.key});
@@ -28,9 +28,8 @@ class _EventsPageState extends ConsumerState<EventsPage> {
   //change
 
   static const _bg = Colors.white;
-  static const _primary = _shade900; 
-  static const _muted =
-      _shade500; 
+  static const _primary = _shade900;
+  static const _muted = _shade500;
 
   String _query = '';
 
@@ -147,7 +146,6 @@ class _EventsPageState extends ConsumerState<EventsPage> {
       ),
     );
   }
-
 
   Widget _searchBar() {
     return Padding(

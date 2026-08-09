@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexevent/models/user_model.dart';
 import 'package:nexevent/providers/user_provider.dart';
-import 'package:nexevent/ui/app_colors.dart';
+import 'package:nexevent/ui/utils/app_colors.dart';
 import 'package:nexevent/ui/feed.dart';
 import 'package:nexevent/ui/comm.dart';
 import 'package:nexevent/ui/explore.dart';

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexevent/providers/user_provider.dart';
 import 'package:nexevent/services/firestore_service.dart';
-import 'package:nexevent/ui/app_colors.dart'; // adjust import path to match your project
+import 'package:nexevent/ui/utils/app_colors.dart'; // adjust import path to match your project
 
 class AnnouncementDetailPage extends ConsumerStatefulWidget {
   const AnnouncementDetailPage({

@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexevent/providers/user_provider.dart';
 import 'package:nexevent/screens/auth/login_screen.dart';
-import 'package:nexevent/ui/app_colors.dart';
+import 'package:nexevent/ui/utils/app_colors.dart';
 import 'package:nexevent/ui/comm.dart' show ChannelModel, CommunityRepository;
 import 'package:nexevent/ui/gymkhana/boards.dart';
 

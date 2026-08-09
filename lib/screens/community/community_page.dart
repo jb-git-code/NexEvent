@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexevent/providers/user_provider.dart';
 import 'package:nexevent/screens/community/community_detail_page.dart';
 import 'package:nexevent/services/firestore_service.dart';
-import 'package:nexevent/ui/app_colors.dart';
+import 'package:nexevent/ui/utils/app_colors.dart';
 
 class AllAnnouncements extends ConsumerStatefulWidget {
   const AllAnnouncements({super.key});
