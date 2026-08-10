@@ -10,7 +10,7 @@ class FirestoreService {
     return firestore.collection(eve).snapshots();
   }
 
-  Stream<QuerySnapshot> getAllEvents() {
+  Stream<QuerySnapshot<Map<String, dynamic>>> getAllEvents() {
     return firestore
         .collection('events')
         .orderBy("eventDate", descending: true)

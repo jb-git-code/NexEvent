@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:nexevent/models/event_model.dart';
+import 'package:nexevent/providers/events_provider.dart';
 import 'package:nexevent/providers/user_provider.dart';
 import 'package:nexevent/screens/home/event_detail_page.dart';
 import 'package:nexevent/services/firestore_service.dart';
@@ -36,7 +37,7 @@ class _EventsPageState extends ConsumerState<EventsPage> {
   @override
   Widget build(BuildContext context) {
     ref.watch(currentUserProvider);
-
+    final allEvents = ref.watch(eventsProvider);
     return Scaffold(
       backgroundColor: _bg,
       appBar: AppBar(
