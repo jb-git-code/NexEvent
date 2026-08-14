@@ -1,20 +1,22 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 class AnnouncementModel {
   final String id;
+  final String channelId;
   final String title;
   final String content;
   final String author;
-  final DateTime createdAt;
   final bool isPinned;
-  final String channelId;
+  final DateTime? createdAt;
 
-  AnnouncementModel({
+  const AnnouncementModel({
     required this.id,
+    required this.channelId,
     required this.title,
     required this.content,
     required this.author,
-    required this.createdAt,
     required this.isPinned,
-    required this.channelId,
+    this.createdAt,
   });
 
   Map<String, dynamic> toMap() {
@@ -38,6 +40,21 @@ class AnnouncementModel {
       createdAt: map["createdAt"].toDate(),
       isPinned: map["isPinned"] ?? false,
       channelId: map["channelId"] ?? 'announcements',
+    );
+  }
+
+  factory AnnouncementModel.fromDoc(
+    DocumentSnapshot<Map<String, dynamic>> doc,
+  ) {
+    final data = doc.data() ?? {};
+    return AnnouncementModel(
+      id: data['id'] as String? ?? doc.id,
+      channelId: data['channelId'] as String? ?? '',
+      title: data['title'] as String? ?? '',
+      content: data['content'] as String? ?? '',
+      author: data['author'] as String? ?? '',
+      isPinned: data['isPinned'] as bool? ?? false,
+      createdAt: (data['createdAt'] as Timestamp?)?.toDate(),
     );
   }
 }

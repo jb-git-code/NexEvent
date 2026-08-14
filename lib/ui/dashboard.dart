@@ -2,7 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexevent/providers/user_provider.dart';
-import 'package:nexevent/ui/mess_menu_card.dart';
+import 'package:nexevent/widgets/mess_menu_card.dart';
 import 'package:nexevent/widgets/admin_dashboard.dart';
 import 'package:nexevent/widgets/pass_banner.dart';
 import 'package:nexevent/widgets/service_card.dart';

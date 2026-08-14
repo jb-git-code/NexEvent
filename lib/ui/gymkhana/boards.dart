@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:nexevent/models/channel_model.dart';
+import 'package:nexevent/repositories/community_repository.dart';
 import 'package:nexevent/ui/utils/app_colors.dart';
 import 'package:nexevent/ui/clubs/channel_detail_page.dart';
 import 'package:nexevent/ui/comm.dart'
@@ -30,7 +32,7 @@ class _BoardPageState extends State<BoardPage> {
 
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F5),
-      body: StreamBuilder<List<ChannelModel>>(
+      body: StreamBuilder(
         stream: _repo.channelsByBoardStream(widget.board),
         builder: (context, snap) {
           final channels = snap.data ?? [];
@@ -74,7 +76,7 @@ class _BoardPageState extends State<BoardPage> {
               else
                 SliverList(
                   delegate: SliverChildBuilderDelegate(
-                    (context, i) => ClubTile(channel: filtered[i]),
+                    (context, i) => ClubTile(channel: ChannelModel(channelId: filtered[i].id, name: filtered[i].name, description: filtered[i].description, icon: filtered[i].icon, isMandatory: filtered[i].isMandatory, memberCount: filtered[i].memberCount, type: filtered[i].type, board: 'cultural')), // here we need to fix  the channel model on firebase
                     childCount: filtered.length,
                   ),
                 ),

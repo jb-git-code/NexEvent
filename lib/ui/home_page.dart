@@ -51,7 +51,6 @@ class _NewHomePageState extends ConsumerState<NewHomePage> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     loadUser();
   }

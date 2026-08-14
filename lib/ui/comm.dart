@@ -2,97 +2,21 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:nexevent/models/announcement_model.dart';
 import 'package:nexevent/models/blog_model.dart';
+import 'package:nexevent/repositories/community_repository.dart';
+import 'package:nexevent/ui/channel_section.dart' hide ChannelModel;
 import 'package:nexevent/ui/utils/app_colors.dart';
 import 'package:nexevent/ui/blogs/blog_detail_page.dart';
 import 'package:nexevent/ui/blogs/create_blogs.dart';
 import 'package:nexevent/ui/clubs/channel_detail_page.dart';
+import 'package:nexevent/widgets/blog_card.dart';
+import 'package:nexevent/models/channel_model.dart';
 
 
-class ChannelModel {
-  final String channelId;
-  final String name;
-  final String description;
-  final String icon; 
-  final bool isMandatory;
-  final int memberCount;
-  final String type;
-  final String
-  board; 
-  final DateTime? createdAt;
-  final String? bannerUrl; 
-  final String? logoUrl; 
 
-  const ChannelModel({
-    required this.channelId,
-    required this.name,
-    required this.description,
-    required this.icon,
-    required this.isMandatory,
-    required this.memberCount,
-    required this.type,
-    required this.board,
-    this.createdAt,
-    this.bannerUrl,
-    this.logoUrl,
-  });
 
-  factory ChannelModel.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
-    final data = doc.data() ?? {};
-    return ChannelModel(
-      channelId: data['channelId'] as String? ?? doc.id,
-      name: data['name'] as String? ?? doc.id,
-      description: data['description'] as String? ?? '',
-      icon: data['icon'] as String? ?? 'groups',
-      isMandatory: data['isMandatory'] as bool? ?? false,
-      memberCount: data['memberCount'] as int? ?? 0,
-      type: data['type'] as String? ?? 'community',
-      board: data['board'] as String? ?? 'other',
-      createdAt: (data['createdAt'] as Timestamp?)?.toDate(),
-      bannerUrl: data['bannerUrl'] as String?,
-      logoUrl: data['logoUrl'] as String?,
-    );
-  }
 
-  String get category => board.isEmpty
-      ? 'Other'
-      : '${board[0].toUpperCase()}${board.substring(1)}';
-}
-
-class AnnouncementModel {
-  final String id;
-  final String channelId;
-  final String title;
-  final String content;
-  final String author;
-  final bool isPinned;
-  final DateTime? createdAt;
-
-  const AnnouncementModel({
-    required this.id,
-    required this.channelId,
-    required this.title,
-    required this.content,
-    required this.author,
-    required this.isPinned,
-    this.createdAt,
-  });
-
-  factory AnnouncementModel.fromDoc(
-    DocumentSnapshot<Map<String, dynamic>> doc,
-  ) {
-    final data = doc.data() ?? {};
-    return AnnouncementModel(
-      id: data['id'] as String? ?? doc.id,
-      channelId: data['channelId'] as String? ?? '',
-      title: data['title'] as String? ?? '',
-      content: data['content'] as String? ?? '',
-      author: data['author'] as String? ?? '',
-      isPinned: data['isPinned'] as bool? ?? false,
-      createdAt: (data['createdAt'] as Timestamp?)?.toDate(),
-    );
-  }
-}
 
 const List<String> categoryFilters = [
   'All',
@@ -117,94 +41,9 @@ const Map<String, IconData> _iconMap = {
 };
 
 IconData iconFor(String name) => _iconMap[name] ?? Icons.groups;
-class CommunityRepository {
-  final _db = FirebaseFirestore.instance;
 
-  Stream<List<ChannelModel>> channelsStream() {
-    return _db
-        .collection('channels')
-        .snapshots()
-        .map((snap) => snap.docs.map(ChannelModel.fromDoc).toList());
-  }
 
-  Stream<List<ChannelModel>> channelsByBoardStream(String board) {
-    return _db
-        .collection('channels')
-        .where('board', isEqualTo: board.toLowerCase())
-        .snapshots()
-        .map((snap) => snap.docs.map(ChannelModel.fromDoc).toList());
-  }
 
-  Stream<List<ChannelModel>> channelsByIdsStream(List<String> channelIds) {
-    if (channelIds.isEmpty) return Stream.value([]);
-    return _db
-        .collection('channels')
-        .where('channelId', whereIn: channelIds)
-        .snapshots()
-        .map((snap) => snap.docs.map(ChannelModel.fromDoc).toList());
-  }
-
-  Stream<DocumentSnapshot<Map<String, dynamic>>> userDocStream(String uid) {
-    return _db.collection('users').doc(uid).snapshots();
-  }
-
-  Future<Map<String, AnnouncementModel>> latestAnnouncementsFor(
-    List<String> channelIds,
-  ) async {
-    if (channelIds.isEmpty) return {};
-    final snap = await _db
-        .collection('announcements')
-        .where('channelId', whereIn: channelIds)
-        .orderBy('createdAt', descending: true)
-        .get();
-
-    final latestByChannel = <String, AnnouncementModel>{};
-    for (final doc in snap.docs) {
-      final a = AnnouncementModel.fromDoc(doc);
-      latestByChannel.putIfAbsent(a.channelId, () => a);
-    }
-    return latestByChannel;
-  }
-
-  Future<int> todaysAnnouncementCount(List<String> channelIds) async {
-    if (channelIds.isEmpty) return 0;
-    final startOfDay = DateTime.now().let(
-      (now) => DateTime(now.year, now.month, now.day),
-    );
-    final snap = await _db
-        .collection('announcements')
-        .where('channelId', whereIn: channelIds)
-        .where(
-          'createdAt',
-          isGreaterThanOrEqualTo: Timestamp.fromDate(startOfDay),
-        )
-        .get();
-    return snap.docs.length;
-  }
-  Future<Map<String, int>> todaysAnnouncementCountByChannel() async {
-    final startOfDay = DateTime.now().let(
-      (now) => DateTime(now.year, now.month, now.day),
-    );
-    final snap = await _db
-        .collection('announcements')
-        .where(
-          'createdAt',
-          isGreaterThanOrEqualTo: Timestamp.fromDate(startOfDay),
-        )
-        .get();
-    final counts = <String, int>{};
-    for (final doc in snap.docs) {
-      final channelId = doc.data()['channelId'] as String? ?? '';
-      if (channelId.isEmpty) continue;
-      counts[channelId] = (counts[channelId] ?? 0) + 1;
-    }
-    return counts;
-  }
-}
-
-extension _Let<T> on T {
-  R let<R>(R Function(T) f) => f(this);
-}
 class CommunityPage extends StatefulWidget {
   const CommunityPage({super.key});
 
@@ -284,7 +123,7 @@ class _CommunityPageState extends State<CommunityPage> {
                 );
                 final role = userData['role'] as String? ?? 'student';
 
-                return StreamBuilder<List<ChannelModel>>(
+                return StreamBuilder(
                   stream: _repo.channelsStream(),
                   builder: (context, channelSnap) {
                     if (!channelSnap.hasData) {
@@ -292,7 +131,7 @@ class _CommunityPageState extends State<CommunityPage> {
                     }
                     final allChannels = channelSnap.data!;
                     return _CommunityBody(
-                      allChannels: allChannels,
+                      allChannels: allChannels as List<ChannelModel>,
                       joinedChannels: joinedChannels,
                       isAdmin: role == 'admin',
                       repo: _repo,
@@ -653,7 +492,7 @@ class _BlogSection extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             itemCount: posts.length,
             separatorBuilder: (_, __) => const SizedBox(width: 12),
-            itemBuilder: (context, i) => _BlogCard(post: posts[i]),
+            itemBuilder: (context, i) => BlogCard(post: posts[i]),
           ),
         );
       },
@@ -661,69 +500,3 @@ class _BlogSection extends StatelessWidget {
   }
 }
 
-class _BlogCard extends StatelessWidget {
-  final BlogPost post;
-  const _BlogCard({required this.post});
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(16),
-      onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) =>
-                BlogDetailPage(blog: BlogModel.fromMap(post.toMap(), post.id)),
-          ),
-        );
-      },
-      child: Container(
-        width: 220,
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: AppColors.card,
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              height: 70,
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: const Color(0xFFECECEC),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: post.imageUrl != null
-                  ? ClipRRect(
-                      borderRadius: BorderRadius.circular(10),
-                      child: Image.network(post.imageUrl!, fit: BoxFit.cover),
-                    )
-                  : const Icon(
-                      Icons.article_outlined,
-                      color: Color(0xFF1F3A5F),
-                    ),
-            ),
-            const SizedBox(height: 10),
-            Text(
-              post.title,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w700,
-                height: 1.2,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              post.author,
-              style: TextStyle(fontSize: 11, color: Colors.grey.shade600),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}

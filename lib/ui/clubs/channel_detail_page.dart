@@ -1,6 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:nexevent/models/announcement_model.dart';
+import 'package:nexevent/models/channel_model.dart';
 import 'package:nexevent/services/notification_service.dart';
 import 'package:nexevent/ui/comm.dart'
     show ChannelModel, AnnouncementModel, iconFor;

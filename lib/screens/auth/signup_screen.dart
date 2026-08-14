@@ -2,7 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:nexevent/screens/auth/login_screen.dart';
 import 'package:nexevent/services/auth_service.dart';
-import 'package:nexevent/ui/new_home_page.dart';
+import 'package:nexevent/ui/home_page.dart';
 
 // ---- Design tokens shared with login_screen.dart ----
 const Color _kPurpleTop = Color(0xFFA79CF7);

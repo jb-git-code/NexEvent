@@ -3,7 +3,9 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:nexevent/models/channel_model.dart';
 import 'package:nexevent/providers/user_provider.dart';
+import 'package:nexevent/repositories/community_repository.dart';
 import 'package:nexevent/screens/auth/login_screen.dart';
 import 'package:nexevent/ui/utils/app_colors.dart';
 import 'package:nexevent/ui/comm.dart' show ChannelModel, CommunityRepository;
@@ -441,8 +443,8 @@ class _ClubsTab extends StatelessWidget {
           (userSnap.data?.data()?['joinedChannels'] as List?) ?? [],
         );
 
-        return StreamBuilder<List<ChannelModel>>(
-          stream: CommunityRepository().channelsByIdsStream(joinedChannels),
+        return StreamBuilder(
+          stream: CommunityRepository().channelsByIdsStream(joinedChannels) ,
           builder: (context, snap) {
             if (!snap.hasData) {
               return const Center(child: CircularProgressIndicator());
@@ -459,7 +461,7 @@ class _ClubsTab extends StatelessWidget {
             return ListView.builder(
               padding: const EdgeInsets.only(top: 8),
               itemCount: channels.length,
-              itemBuilder: (context, i) => ClubTile(channel: channels[i]),
+              itemBuilder: (context, i) => ClubTile(channel:ChannelModel(channelId: channels[i].id, name: channels[i].name, description: channels[i].description, icon: channels[i].icon, isMandatory: channels[i].isMandatory, memberCount: channels[i].memberCount, type: channels[i].type, board: 'cultural')),// fix the board type
             );
           },
         );

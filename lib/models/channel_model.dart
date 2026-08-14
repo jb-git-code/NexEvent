@@ -4,48 +4,47 @@ class ChannelModel {
   final String channelId;
   final String name;
   final String description;
-  final String icon;
-  final String type;
+  final String icon; 
   final bool isMandatory;
   final int memberCount;
-  final DateTime createdAt;
+  final String type;
+  final String board; 
+  final DateTime? createdAt;
+  final String? bannerUrl; 
+  final String? logoUrl; 
 
-  ChannelModel({
+  const ChannelModel({
     required this.channelId,
     required this.name,
     required this.description,
     required this.icon,
-    required this.type,
     required this.isMandatory,
     required this.memberCount,
-    required this.createdAt,
+    required this.type,
+    required this.board,
+    this.createdAt,
+    this.bannerUrl,
+    this.logoUrl,
   });
 
-  Map<String, dynamic> toMap() {
-    return {
-      "channelId": channelId,
-      "name": name,
-      "description": description,
-      "icon": icon,
-      "type": type,
-      "isMandatory": isMandatory,
-      "memberCount": memberCount,
-      "createdAt": Timestamp.fromDate(createdAt),
-    };
-  }
-
-  factory ChannelModel.fromMap(Map<String, dynamic> map) {
+  factory ChannelModel.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
+    final data = doc.data() ?? {};
     return ChannelModel(
-      channelId: map["channelId"] ?? "",
-      name: map["name"] ?? "",
-      description: map["description"] ?? "",
-      icon: map["icon"] ?? "",
-      type: map["type"] ?? "",
-      isMandatory: map["isMandatory"] ?? false,
-      memberCount: map["memberCount"] ?? 0,
-      createdAt: (map["createdAt"] as Timestamp).toDate(),
+      channelId: data['channelId'] as String? ?? doc.id,
+      name: data['name'] as String? ?? doc.id,
+      description: data['description'] as String? ?? '',
+      icon: data['icon'] as String? ?? 'groups',
+      isMandatory: data['isMandatory'] as bool? ?? false,
+      memberCount: data['memberCount'] as int? ?? 0,
+      type: data['type'] as String? ?? 'community',
+      board: data['board'] as String? ?? 'other',
+      createdAt: (data['createdAt'] as Timestamp?)?.toDate(),
+      bannerUrl: data['bannerUrl'] as String?,
+      logoUrl: data['logoUrl'] as String?,
     );
   }
 
-  
+  String get category => board.isEmpty
+      ? 'Other'
+      : '${board[0].toUpperCase()}${board.substring(1)}';
 }
